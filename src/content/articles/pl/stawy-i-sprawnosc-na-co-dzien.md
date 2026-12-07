@@ -6,6 +6,8 @@ title: "Stawy i sprawność: dobre nawyki na co dzień"
 description: "Ruch, wzmacnianie mięśni, dobra dieta: co pomaga zachować sprawność, co mogą obiecywać suplementy na stawy i kiedy iść do lekarza."
 category: sante
 date: 2026-10-23
+updated: 2026-12-07
+tool: jointSupplements
 cover: /covers/photos/articulations-mobilite-quotidien-homme-femme.webp
 coverAlt: "Mężczyzna i kobieta rozciągają się na słonecznym tarasie z widokiem na morze, z aloesem, imbirem i naturalnymi składnikami na pierwszym planie."
 coverTitle: "Stawy i sprawność na co dzień"

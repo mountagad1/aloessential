@@ -22,6 +22,7 @@
 | SEO-06 | Deepen the English breakfast article ("healthy breakfast ideas": 7,208 impressions at position 6.4, CTR 0.14%, 2026-10-25 to 11-21) and its French source and translations | Content | (not scored yet: new evidence from the 2026-11-24 review) | planned, awaiting approval |
 | SEO-04 | PRO 12 + snippet test | Experiment | 30 | waiting for data |
 | EAM-04 | Aloe drink label checker | Interactive checklist | 29 | built in 7 locales inside the aloe drinks article (2026-11-26); chosen for Spanish demand: "aloe vera para beber" and related queries, ~400 impressions in 28 days at positions 8–57 |
+| EAM-08 | Joint supplement ingredient checker (claims by ingredient, %NRV) | Data product and calculator | n/a | built in 7 locales inside the joint health article (2026-12-07); chosen for "remedies for mobility" (position 6.2) and "supplements for mobility" (position 9.6) on the English article; statuses checked against the GB NHC register (19 May 2026) and EFSA opinions 1264, 1266, 1268, 2291. Covers part of the parked EAM-05 (%NRV) |
 | SEO-03 | Redirect legacy URLs from the previous site | Technical | 24 | blocked: 404 export |
 | EAM-05 | %NRV and claim checker for supplement labels | Calculator | 21 | parked |
 | GEO-01 | Organization entity: `sameAs`, about statement | GEO | 21 | blocked: official profiles |

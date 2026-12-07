@@ -6,6 +6,8 @@ title: "Joint health and mobility: the right everyday habits"
 description: "Moving, building strength, eating well: what helps you stay mobile, what joint supplements can claim and when to see your GP."
 category: sante
 date: 2026-10-23
+updated: 2026-12-07
+tool: jointSupplements
 cover: /covers/photos/articulations-mobilite-quotidien-homme-femme.webp
 coverAlt: "A man and a woman stretching on a sunny terrace overlooking the sea, with aloe vera, ginger and natural ingredients in the foreground."
 coverTitle: "Joint health and everyday mobility"

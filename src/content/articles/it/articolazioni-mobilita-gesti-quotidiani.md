@@ -8,6 +8,8 @@ title: "Articolazioni e mobilità: i gesti giusti ogni giorno"
 description: "Muoversi, rinforzare i muscoli, mangiare bene: cosa aiuta a restare mobili, cosa possono promettere gli integratori e quando rivolgersi al medico."
 category: sante
 date: 2026-10-23
+updated: 2026-12-07
+tool: jointSupplements
 cover: /covers/photos/articulations-mobilite-quotidien-homme-femme.webp
 coverAlt: "Un uomo e una donna fanno stretching su una terrazza soleggiata davanti al mare, con aloe vera, zenzero e ingredienti naturali in primo piano."
 coverTitle: "Articolazioni e mobilità ogni giorno"

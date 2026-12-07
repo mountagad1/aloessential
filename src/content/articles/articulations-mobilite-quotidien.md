@@ -3,6 +3,8 @@ title: "Articulations et mobilité : les bons gestes au quotidien"
 description: "Bouger, renforcer ses muscles, bien manger : ce qui aide à rester mobile, ce que les compléments peuvent promettre et quand consulter."
 category: sante
 date: 2026-10-12
+updated: 2026-12-07
+tool: jointSupplements
 cover: /covers/photos/articulations-mobilite-quotidien-homme-femme.webp
 coverAlt: "Un homme et une femme réalisent des étirements sur une terrasse ensoleillée face à la mer, avec de l’aloe vera, du gingembre et des ingrédients naturels au premier plan."
 coverTitle: "Articulations et mobilité au quotidien"

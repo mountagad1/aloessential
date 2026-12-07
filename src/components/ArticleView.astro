@@ -15,6 +15,8 @@ import CoverImage from "./CoverImage.astro";
 import BreakfastBuilder from "./BreakfastBuilder.astro";
 import MorningPlanner from "./MorningPlanner.astro";
 import AloeLabelChecker from "./AloeLabelChecker.astro";
+import JointSupplementsChecker from "./JointSupplementsChecker.astro";
+import { JOINT_SUPPLEMENTS_HEADINGS, JOINT_SUPPLEMENTS_UI } from "../i18n/joint-supplements-ui";
 import { ALOE_LABEL_HEADINGS, ALOE_LABEL_UI } from "../i18n/aloe-label-ui";
 import { BREAKFAST_HEADINGS, BREAKFAST_UI } from "../i18n/breakfast-ui";
 import { MORNING_HEADINGS, MORNING_UI } from "../i18n/morning-ui";
@@ -58,7 +60,13 @@ const toolHeadings =
             { depth: 2, slug: ALOE_LABEL_HEADINGS.checker, text: ALOE_LABEL_UI[locale].checker.title },
             { depth: 2, slug: ALOE_LABEL_HEADINGS.method, text: ALOE_LABEL_UI[locale].method.title },
           ]
-        : [];
+        : tool === "jointSupplements"
+          ? [
+              { depth: 2, slug: JOINT_SUPPLEMENTS_HEADINGS.table, text: JOINT_SUPPLEMENTS_UI[locale].table.title },
+              { depth: 2, slug: JOINT_SUPPLEMENTS_HEADINGS.checker, text: JOINT_SUPPLEMENTS_UI[locale].checker.title },
+              { depth: 2, slug: JOINT_SUPPLEMENTS_HEADINGS.method, text: JOINT_SUPPLEMENTS_UI[locale].method.title },
+            ]
+          : [];
 const headings = [...bodyHeadings, ...toolHeadings];
 const cat = localizedCategory(category, locale);
 const catPath = categoryPath(locale, cat.slug);
@@ -163,6 +171,7 @@ const related = [...others.filter((a) => a.data.category === category), ...other
         {tool === "breakfast" && <BreakfastBuilder locale={locale} />}
         {tool === "morning" && <MorningPlanner locale={locale} />}
         {tool === "aloeLabel" && <AloeLabelChecker locale={locale} />}
+        {tool === "jointSupplements" && <JointSupplementsChecker locale={locale} />}
         {
           article.data.sources.length > 0 && (
             <section class="sources" aria-labelledby="sources-title">

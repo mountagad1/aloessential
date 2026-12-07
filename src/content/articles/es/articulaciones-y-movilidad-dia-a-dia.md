@@ -7,6 +7,8 @@ title: "Articulaciones y movilidad: los buenos hábitos del día a día"
 description: "Moverte, fortalecer los músculos, comer bien: lo que ayuda a seguir ágil, lo que pueden prometer los complementos y cuándo consultar."
 category: sante
 date: 2026-10-23
+updated: 2026-12-07
+tool: jointSupplements
 cover: /covers/photos/articulations-mobilite-quotidien-homme-femme.webp
 coverAlt: "Un hombre y una mujer hacen estiramientos en una terraza soleada frente al mar, con aloe vera, jengibre e ingredientes naturales en primer plano."
 coverTitle: "Articulaciones y movilidad en el día a día"

@@ -1,0 +1,213 @@
+---
+/*
+ * Ingredient table and joint supplement checker, shown at the end of the
+ * joint health article in every locale (front matter `tool: jointSupplements`).
+ * The table, method and sources are static HTML; the checker runs in the
+ * browser (src/data/joint-supplements.ts).
+ */
+import { LOCALES, type Locale } from "../i18n/locales";
+import { JOINT_SUPPLEMENTS_HEADINGS, JOINT_SUPPLEMENTS_SOURCES, JOINT_SUPPLEMENTS_UI } from "../i18n/joint-supplements-ui";
+import { CHECKED_ON, INGREDIENTS, type Ingredient } from "../data/joint-supplements";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const j = JOINT_SUPPLEMENTS_UI[locale];
+const ids = JOINT_SUPPLEMENTS_HEADINGS;
+const lang = LOCALES[locale].dateLocale;
+const checked = new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(CHECKED_ON));
+const list = new Intl.ListFormat(lang, { type: "conjunction" });
+
+const detail = (i: Ingredient) => {
+  if (i.status === "authorised") return j.details.authorised.replace("{list}", list.format((i.targets ?? []).map((t) => j.targets[t])));
+  if (i.status === "plant") return j.details.plants;
+  return i.source === "register" ? j.details.register : j.details.efsa;
+};
+const rows = INGREDIENTS.map((i) => ({
+  ...i,
+  name: j.names[i.id],
+  detail: detail(i),
+  caution: i.caution ? j.cautions[i.caution] : undefined,
+  unit: i.nrv?.unit ?? "",
+}));
+const nrvText = (i: Ingredient) => (i.nrv ? j.checker.amountHint.replace("{n}", `${i.nrv.value} ${i.nrv.unit}`) : "");
+
+const config = {
+  lang,
+  names: j.names,
+  targets: j.targets,
+  cautions: j.cautions,
+  text: {
+    allowed: j.checker.allowed,
+    none: j.checker.none,
+    below: j.checker.below,
+    noClaim: j.checker.noClaim,
+    nrv: j.checker.nrv,
+  },
+};
+---
+
+<section aria-labelledby={ids.table}>
+  <h2 id={ids.table}>{j.table.title}</h2>
+  <p>{j.table.intro}</p>
+  <div class="table-wrap">
+    <table class="composition joint-table">
+      <caption class="small-print">{j.table.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{j.table.ingredient}</th>
+          <th scope="col">{j.table.status}</th>
+          <th scope="col">{j.table.detail}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr data-status={r.status}>
+              <th scope="row">{r.name}</th>
+              <td>
+                <span class={`joint-status joint-status--${r.status}`}>{j.statuses[r.status]}</span>
+              </td>
+              <td>
+                {r.detail}
+                {r.caution && <span class="composition__note">{r.caution}</span>}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {j.plantsNote && <p class="small-print">{j.plantsNote}</p>}
+</section>
+
+<section class="tool joint-checker" aria-labelledby={ids.checker}>
+  <h2 id={ids.checker}>{j.checker.title}</h2>
+  <noscript><p>{j.checker.noscript}</p></noscript>
+  <div data-joint data-config={JSON.stringify(config)} hidden>
+    <p>{j.checker.intro}</p>
+    <form class="tool__form joint-checker__form" data-joint-form>
+      <fieldset class="tool__choices joint-checker__ingredients">
+        <legend>{j.checker.legend}</legend>
+        {
+          rows.map((r) => (
+            <label>
+              <input type="checkbox" name="ingredient" value={r.id} />
+              {r.name}
+            </label>
+          ))
+        }
+      </fieldset>
+      <fieldset class="tool__choices joint-checker__amounts" data-joint-amounts hidden>
+        <legend>{j.checker.amountsLegend}</legend>
+        {
+          rows
+            .filter((r) => r.nrv)
+            .map((r) => (
+              <div class="tool__field" data-amount-for={r.id} hidden>
+                <label for={`joint-amount-${r.id}`}>
+                  {r.name} ({r.unit})
+                </label>
+                <input id={`joint-amount-${r.id}`} name={`amount-${r.id}`} type="number" min="0" step="any" inputmode="decimal" />
+                <span class="small-print">{nrvText(r)}</span>
+              </div>
+            ))
+        }
+      </fieldset>
+      <button class="btn" type="submit">{j.checker.submit}</button>
+    </form>
+    <div class="tool__result" data-joint-result aria-live="polite" hidden>
+      <p class="tool__headline" data-joint-allowed></p>
+      <ul class="joint-checker__lines" data-joint-lines></ul>
+      <p class="small-print">{j.checker.advice}</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby={ids.method}>
+  <h2 id={ids.method}>{j.method.title}</h2>
+  {j.method.text.map((p) => <p>{p}</p>)}
+  <p class="small-print">{j.method.checked.replace("{date}", checked)}</p>
+  <ul class="joint-sources">
+    {
+      JOINT_SUPPLEMENTS_SOURCES.map((s, i) => (
+        <li>
+          <a href={s.url} rel="noopener">{i === 0 ? j.method.registerLink : s.title}</a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import { INGREDIENTS, assess, nrvPercent, type Ingredient, type Target } from "../data/joint-supplements";
+
+  type Config = {
+    lang: string;
+    names: Record<string, string>;
+    targets: Record<Target, string>;
+    cautions: Record<NonNullable<Ingredient["caution"]>, string>;
+    text: { allowed: string; none: string; below: string; noClaim: string; nrv: string };
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-joint]");
+  if (root) {
+    const c = JSON.parse(root.dataset.config ?? "{}") as Config;
+    const form = root.querySelector<HTMLFormElement>("[data-joint-form]")!;
+    const amountsBox = root.querySelector<HTMLElement>("[data-joint-amounts]")!;
+    const result = root.querySelector<HTMLElement>("[data-joint-result]")!;
+    const list = new Intl.ListFormat(c.lang, { type: "conjunction" });
+    const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+    const item = (text: string, className = "") => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      if (className) li.className = className;
+      return li;
+    };
+
+    // Show an amount field for each ticked vitamin or mineral.
+    const syncAmounts = () => {
+      const ticked = new Set(new FormData(form).getAll("ingredient").map(String));
+      let any = false;
+      for (const field of amountsBox.querySelectorAll<HTMLElement>("[data-amount-for]")) {
+        field.hidden = !ticked.has(field.dataset.amountFor!);
+        any ||= !field.hidden;
+      }
+      amountsBox.hidden = !any;
+    };
+    form.addEventListener("change", syncAmounts);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const ids = data.getAll("ingredient").map(String);
+      const amounts: Record<string, number | undefined> = {};
+      for (const id of ids) {
+        const raw = String(data.get(`amount-${id}`) ?? "").replace(",", ".");
+        if (raw !== "") amounts[id] = Number(raw);
+      }
+      const a = assess(ids, amounts);
+
+      result.querySelector("[data-joint-allowed]")!.textContent = a.allowedTargets.length
+        ? fill(c.text.allowed, { list: list.format(a.allowedTargets.map((t) => c.targets[t])) })
+        : c.text.none;
+
+      const lines: HTMLLIElement[] = [];
+      for (const id of ids) {
+        const i = INGREDIENTS.find((x) => x.id === id);
+        if (i?.nrv && amounts[id] !== undefined)
+          lines.push(item(fill(c.text.nrv, { name: c.names[id], pct: nrvPercent(amounts[id]!, i.nrv.value) })));
+      }
+      if (a.belowThreshold.length) lines.push(item(fill(c.text.below, { list: list.format(a.belowThreshold.map((id) => c.names[id])) }), "joint-checker__line--check"));
+      if (a.noClaim.length) lines.push(item(fill(c.text.noClaim, { list: list.format(a.noClaim.map((id) => c.names[id])) }), "joint-checker__line--check"));
+      for (const caution of a.cautions) lines.push(item(c.cautions[caution], "joint-checker__line--caution"));
+      result.querySelector("[data-joint-lines]")!.replaceChildren(...lines);
+      result.hidden = false;
+    });
+
+    root.hidden = false;
+    syncAmounts();
+  }
+</script>
