@@ -5,7 +5,7 @@
  * {nationalRef} (the references, in grams).
  */
 import type { Locale } from "./locales";
-import type { Group, IdeaId } from "../data/breakfast";
+import type { Category, Diet, Group, IdeaId } from "../data/breakfast";
 
 export interface BreakfastUi {
   ideas: {
@@ -20,6 +20,22 @@ export interface BreakfastUi {
     groups: string;
   };
   ideaNames: Record<IdeaId, string>;
+  /** Headings of the idea groups on the page. */
+  categories: Record<Category, string>;
+  diets: Record<Diet, string>;
+  /** Sorting and diet filters above the ideas (shown with JavaScript only). */
+  list: {
+    show: string;
+    all: string;
+    sort: string;
+    page: string;
+    fibre: string;
+    protein: string;
+    kcal: string;
+    count: string;
+    suitable: string;
+    tryIt: string;
+  };
   groups: Record<Group, string>;
   builder: {
     title: string;
@@ -51,9 +67,9 @@ export interface BreakfastUi {
 
 const fr: BreakfastUi = {
   ideas: {
-    title: "Nos idées de petit-déjeuner comparées",
+    title: "Les {n} idées, avec leurs fibres, protéines et calories",
     intro:
-      "Onze petits-déjeuners, dont une version chiffrée des cinq idées ci-dessus, avec leurs fibres, leurs protéines et leurs calories calculées à partir de la table officielle Ciqual. Classés du plus riche au moins riche en fibres.",
+      "Chaque idée est pesée et calculée à partir de la table officielle Ciqual. Triez-les, gardez seulement les idées végétaliennes, sans œuf ou sans produits laitiers, ou chargez-en une dans l'outil plus bas pour l'ajuster.",
     caption:
       "Fibres, protéines et énergie d'après la table Ciqual 2025 de l'Anses. Le café et le thé sans lait ne sont pas comptés.",
     idea: "Petit-déjeuner",
@@ -64,6 +80,22 @@ const fr: BreakfastUi = {
     groups: "Éléments présents",
   },
   ideaNames: {
+    fromageStrawberries: "Fromage blanc, fraises et noix",
+    rusksOrange: "Biscottes complètes, beurre de cacahuète et une orange",
+    chiaPudding: "Pudding de chia à la boisson au soja et à la mangue",
+    bircher: "Bircher muesli à la pomme, aux noisettes et aux raisins secs",
+    veganOats: "Avoine de la veille à la boisson au soja, banane et beurre de cacahuète",
+    eggsRye: "Deux œufs durs, pain de seigle et tomate",
+    hummusToast: "Pain au levain, houmous, concombre et graines de courge",
+    hamCheeseToast: "Tartine complète, jambon, emmental et tomate",
+    eggSpinach: "Deux œufs durs, épinards et pain au levain",
+    radishRye: "Pain de seigle, fromage blanc, radis et poivron",
+    eggSoldiers: "Œuf dur, tartine complète beurrée et une orange",
+    porridgePrunes: "Porridge au lait, pruneaux et noix",
+    branBowl: "Yaourt, son de blé, avoine et framboises",
+    veganSmoothie: "Smoothie soja, banane, myrtilles et graines de lin",
+    cocoaOats: "Avoine au cacao, banane et noisettes",
+    bananaAlmonds: "Une banane, des amandes et des abricots secs",
     overnightOats: "Bol d'avoine au lait, framboises et amandes",
     wholemealToast: "Tartine complète, œuf dur, tomate et huile d'olive",
     yoghurtBowl: "Yaourt, graines de chia, poire et miel",
@@ -75,6 +107,31 @@ const fr: BreakfastUi = {
     fromageKiwi: "Fromage blanc, kiwis et graines de lin",
     croissant: "Croissant et jus d'orange (pour comparer)",
     cornflakes: "Pétales de maïs et lait (pour comparer)",
+  },
+  categories: {
+    quick: "Prêts en cinq minutes",
+    makeAhead: "Préparés la veille",
+    savoury: "Petits-déjeuners salés",
+    bowls: "Bols et smoothies",
+    onTheGo: "À emporter",
+    comparison: "Pour comparer : deux petits-déjeuners pauvres en fibres",
+  },
+  diets: {
+    vegan: "Végétalien",
+    eggFree: "Sans œuf",
+    dairyFree: "Sans produits laitiers",
+  },
+  list: {
+    show: "Afficher",
+    all: "Toutes les idées",
+    sort: "Trier par",
+    page: "Type de petit-déjeuner",
+    fibre: "Le plus de fibres",
+    protein: "Le plus de protéines",
+    kcal: "Le moins de calories",
+    count: "{n} idées affichées",
+    suitable: "Régimes",
+    tryIt: "Ajuster dans l'outil",
   },
   groups: {
     cereal: "Céréales ou pain",
@@ -124,9 +181,9 @@ const fr: BreakfastUi = {
 
 const en: BreakfastUi = {
   ideas: {
-    title: "Healthy breakfast ideas compared",
+    title: "All {n} ideas, with their fibre, protein and calories",
     intro:
-      "Eleven breakfasts, including a measured version of the five ideas above, with their fibre, protein and calories worked out from the official Ciqual food composition table. Richest in fibre first.",
+      "Each idea is weighed and worked out from the official Ciqual food composition table. Sort them, keep only vegan, egg-free or dairy-free ideas, or load one into the builder below to adjust it.",
     caption:
       "Fibre, protein and energy from the Anses Ciqual 2025 table. Coffee and tea without milk are not counted.",
     idea: "Breakfast",
@@ -137,6 +194,22 @@ const en: BreakfastUi = {
     groups: "Elements present",
   },
   ideaNames: {
+    fromageStrawberries: "Fromage frais with strawberries and walnuts",
+    rusksOrange: "Wholewheat rusks with peanut butter and an orange",
+    chiaPudding: "Chia pudding with soya drink and mango",
+    bircher: "Bircher muesli with apple, hazelnuts and raisins",
+    veganOats: "Overnight oats with soya drink, banana and peanut butter",
+    eggsRye: "Two boiled eggs with rye bread and tomato",
+    hummusToast: "Sourdough with hummus, cucumber and pumpkin seeds",
+    hamCheeseToast: "Wholemeal toast with ham, emmental and tomato",
+    eggSpinach: "Two boiled eggs, spinach and sourdough",
+    radishRye: "Rye bread with fromage frais, radishes and pepper",
+    eggSoldiers: "Boiled egg, buttered wholemeal toast and an orange",
+    porridgePrunes: "Porridge with milk, prunes and walnuts",
+    branBowl: "Yoghurt with wheat bran, oats and raspberries",
+    veganSmoothie: "Soya, banana, blueberry and linseed smoothie",
+    cocoaOats: "Cocoa oats with banana and hazelnuts",
+    bananaAlmonds: "A banana, almonds and dried apricots",
     overnightOats: "Overnight oats with milk, raspberries and almonds",
     wholemealToast: "Wholemeal toast with a boiled egg, tomato and olive oil",
     yoghurtBowl: "Yoghurt with chia seeds, pear and honey",
@@ -148,6 +221,31 @@ const en: BreakfastUi = {
     fromageKiwi: "Fromage frais with kiwi and linseeds",
     croissant: "Croissant and orange juice (for comparison)",
     cornflakes: "Cornflakes and milk (for comparison)",
+  },
+  categories: {
+    quick: "Ready in five minutes",
+    makeAhead: "Made the night before",
+    savoury: "Savoury breakfasts",
+    bowls: "Bowls and smoothies",
+    onTheGo: "To take with you",
+    comparison: "For comparison: two low-fibre breakfasts",
+  },
+  diets: {
+    vegan: "Vegan",
+    eggFree: "Egg-free",
+    dairyFree: "Dairy-free",
+  },
+  list: {
+    show: "Show",
+    all: "All ideas",
+    sort: "Sort by",
+    page: "Type of breakfast",
+    fibre: "Most fibre",
+    protein: "Most protein",
+    kcal: "Fewest calories",
+    count: "{n} ideas shown",
+    suitable: "Suitable for",
+    tryIt: "Adjust in the builder",
   },
   groups: {
     cereal: "Cereal or bread",
@@ -197,9 +295,9 @@ const en: BreakfastUi = {
 
 const es: BreakfastUi = {
   ideas: {
-    title: "Nuestras ideas de desayuno comparadas",
+    title: "Las {n} ideas, con su fibra, proteínas y calorías",
     intro:
-      "Once desayunos, entre ellos una versión medida de las cinco ideas anteriores, con su fibra, sus proteínas y sus calorías calculadas a partir de la tabla oficial Ciqual. Ordenados del más rico al menos rico en fibra.",
+      "Cada idea está pesada y calculada con la tabla oficial Ciqual. Ordénalas, quédate solo con las ideas veganas, sin huevo o sin lácteos, o carga una en la herramienta de abajo para ajustarla.",
     caption:
       "Fibra, proteínas y energía según la tabla Ciqual 2025 de la Anses. No se cuentan el café ni el té sin leche.",
     idea: "Desayuno",
@@ -210,6 +308,22 @@ const es: BreakfastUi = {
     groups: "Elementos presentes",
   },
   ideaNames: {
+    fromageStrawberries: "Queso fresco batido con fresas y nueces",
+    rusksOrange: "Biscotes integrales con crema de cacahuete y una naranja",
+    chiaPudding: "Pudin de chía con bebida de soja y mango",
+    bircher: "Bircher muesli con manzana, avellanas y pasas",
+    veganOats: "Avena de la noche anterior con bebida de soja, plátano y crema de cacahuete",
+    eggsRye: "Dos huevos duros con pan de centeno y tomate",
+    hummusToast: "Pan de masa madre con hummus, pepino y pipas de calabaza",
+    hamCheeseToast: "Tostada integral con jamón cocido, emmental y tomate",
+    eggSpinach: "Dos huevos duros, espinacas y pan de masa madre",
+    radishRye: "Pan de centeno con queso fresco batido, rábanos y pimiento",
+    eggSoldiers: "Huevo duro, tostada integral con mantequilla y una naranja",
+    porridgePrunes: "Porridge con leche, ciruelas pasas y nueces",
+    branBowl: "Yogur con salvado de trigo, avena y frambuesas",
+    veganSmoothie: "Batido de soja, plátano, arándanos y semillas de lino",
+    cocoaOats: "Avena con cacao, plátano y avellanas",
+    bananaAlmonds: "Un plátano, almendras y orejones",
     overnightOats: "Avena con leche, frambuesas y almendras",
     wholemealToast: "Tostada integral con huevo duro, tomate y aceite de oliva",
     yoghurtBowl: "Yogur con semillas de chía, pera y miel",
@@ -221,6 +335,31 @@ const es: BreakfastUi = {
     fromageKiwi: "Queso fresco batido con kiwis y semillas de lino",
     croissant: "Cruasán y zumo de naranja (para comparar)",
     cornflakes: "Copos de maíz con leche (para comparar)",
+  },
+  categories: {
+    quick: "Listos en cinco minutos",
+    makeAhead: "Preparados la noche anterior",
+    savoury: "Desayunos salados",
+    bowls: "Bols y batidos",
+    onTheGo: "Para llevar",
+    comparison: "Para comparar: dos desayunos pobres en fibra",
+  },
+  diets: {
+    vegan: "Vegano",
+    eggFree: "Sin huevo",
+    dairyFree: "Sin lácteos",
+  },
+  list: {
+    show: "Mostrar",
+    all: "Todas las ideas",
+    sort: "Ordenar por",
+    page: "Tipo de desayuno",
+    fibre: "Más fibra",
+    protein: "Más proteínas",
+    kcal: "Menos calorías",
+    count: "{n} ideas mostradas",
+    suitable: "Apto para",
+    tryIt: "Ajustar en la herramienta",
   },
   groups: {
     cereal: "Cereales o pan",
@@ -270,9 +409,9 @@ const es: BreakfastUi = {
 
 const de: BreakfastUi = {
   ideas: {
-    title: "Unsere Frühstücksideen im Vergleich",
+    title: "Alle {n} Ideen mit Ballaststoffen, Eiweiß und Kalorien",
     intro:
-      "Elf Frühstücke, darunter eine abgewogene Fassung der fünf Ideen oben, mit Ballaststoffen, Eiweiß und Kalorien, berechnet nach der offiziellen Nährwerttabelle Ciqual. Die ballaststoffreichsten zuerst.",
+      "Jede Idee ist abgewogen und mit der offiziellen Nährwerttabelle Ciqual berechnet. Sortieren Sie sie, zeigen Sie nur vegane, eifreie oder milchfreie Ideen, oder laden Sie eine in das Tool unten, um sie anzupassen.",
     caption:
       "Ballaststoffe, Eiweiß und Energie nach der Tabelle Ciqual 2025 der Anses. Kaffee und Tee ohne Milch sind nicht mitgerechnet.",
     idea: "Frühstück",
@@ -283,6 +422,22 @@ const de: BreakfastUi = {
     groups: "Enthaltene Elemente",
   },
   ideaNames: {
+    fromageStrawberries: "Quark mit Erdbeeren und Walnüssen",
+    rusksOrange: "Vollkornzwieback mit Erdnussbutter und einer Orange",
+    chiaPudding: "Chiapudding mit Sojadrink und Mango",
+    bircher: "Bircher-Müsli mit Apfel, Haselnüssen und Rosinen",
+    veganOats: "Overnight Oats mit Sojadrink, Banane und Erdnussbutter",
+    eggsRye: "Zwei gekochte Eier mit Roggenmischbrot und Tomate",
+    hummusToast: "Sauerteigbrot mit Hummus, Gurke und Kürbiskernen",
+    hamCheeseToast: "Vollkornbrot mit Kochschinken, Emmentaler und Tomate",
+    eggSpinach: "Zwei gekochte Eier, Spinat und Sauerteigbrot",
+    radishRye: "Roggenmischbrot mit Quark, Radieschen und Paprika",
+    eggSoldiers: "Gekochtes Ei, Vollkornbrot mit Butter und eine Orange",
+    porridgePrunes: "Porridge mit Milch, Trockenpflaumen und Walnüssen",
+    branBowl: "Joghurt mit Weizenkleie, Hafer und Himbeeren",
+    veganSmoothie: "Smoothie aus Soja, Banane, Heidelbeeren und Leinsamen",
+    cocoaOats: "Kakao-Haferflocken mit Banane und Haselnüssen",
+    bananaAlmonds: "Eine Banane, Mandeln und getrocknete Aprikosen",
     overnightOats: "Overnight Oats mit Milch, Himbeeren und Mandeln",
     wholemealToast: "Vollkornbrot mit gekochtem Ei, Tomate und Olivenöl",
     yoghurtBowl: "Joghurt mit Chiasamen, Birne und Honig",
@@ -294,6 +449,31 @@ const de: BreakfastUi = {
     fromageKiwi: "Quark mit Kiwi und Leinsamen",
     croissant: "Croissant und Orangensaft (zum Vergleich)",
     cornflakes: "Cornflakes mit Milch (zum Vergleich)",
+  },
+  categories: {
+    quick: "In fünf Minuten fertig",
+    makeAhead: "Am Vorabend vorbereitet",
+    savoury: "Herzhaftes Frühstück",
+    bowls: "Bowls und Smoothies",
+    onTheGo: "Zum Mitnehmen",
+    comparison: "Zum Vergleich: zwei ballaststoffarme Frühstücke",
+  },
+  diets: {
+    vegan: "Vegan",
+    eggFree: "Ohne Ei",
+    dairyFree: "Ohne Milchprodukte",
+  },
+  list: {
+    show: "Anzeigen",
+    all: "Alle Ideen",
+    sort: "Sortieren nach",
+    page: "Art des Frühstücks",
+    fibre: "Meiste Ballaststoffe",
+    protein: "Meistes Eiweiß",
+    kcal: "Wenigste Kalorien",
+    count: "{n} Ideen angezeigt",
+    suitable: "Geeignet für",
+    tryIt: "Im Tool anpassen",
   },
   groups: {
     cereal: "Getreide oder Brot",
@@ -343,9 +523,9 @@ const de: BreakfastUi = {
 
 const it: BreakfastUi = {
   ideas: {
-    title: "Le nostre idee per la colazione a confronto",
+    title: "Tutte le {n} idee, con fibre, proteine e calorie",
     intro:
-      "Undici colazioni, tra cui una versione pesata delle cinque idee qui sopra, con fibre, proteine e calorie calcolate dalla tabella ufficiale di composizione Ciqual. Dalla più ricca alla meno ricca di fibre.",
+      "Ogni idea è pesata e calcolata con la tabella ufficiale Ciqual. Ordinale, tieni solo le idee vegane, senza uova o senza latticini, oppure caricane una nello strumento qui sotto per adattarla.",
     caption:
       "Fibre, proteine ed energia secondo la tabella Ciqual 2025 dell'Anses. Caffè e tè senza latte non sono conteggiati.",
     idea: "Colazione",
@@ -356,6 +536,22 @@ const it: BreakfastUi = {
     groups: "Elementi presenti",
   },
   ideaNames: {
+    fromageStrawberries: "Formaggio fresco con fragole e noci",
+    rusksOrange: "Fette biscottate integrali con burro di arachidi e un'arancia",
+    chiaPudding: "Budino di chia con bevanda di soia e mango",
+    bircher: "Bircher muesli con mela, nocciole e uvetta",
+    veganOats: "Avena della sera prima con bevanda di soia, banana e burro di arachidi",
+    eggsRye: "Due uova sode con pane di segale e pomodoro",
+    hummusToast: "Pane a lievitazione naturale con hummus, cetriolo e semi di zucca",
+    hamCheeseToast: "Pane integrale con prosciutto cotto, emmental e pomodoro",
+    eggSpinach: "Due uova sode, spinaci e pane a lievitazione naturale",
+    radishRye: "Pane di segale con formaggio fresco, ravanelli e peperone",
+    eggSoldiers: "Uovo sodo, pane integrale imburrato e un'arancia",
+    porridgePrunes: "Porridge con latte, prugne secche e noci",
+    branBowl: "Yogurt con crusca di frumento, avena e lamponi",
+    veganSmoothie: "Frullato di soia, banana, mirtilli e semi di lino",
+    cocoaOats: "Avena al cacao con banana e nocciole",
+    bananaAlmonds: "Una banana, mandorle e albicocche secche",
     overnightOats: "Avena con latte, lamponi e mandorle",
     wholemealToast: "Pane integrale con uovo sodo, pomodoro e olio d'oliva",
     yoghurtBowl: "Yogurt con semi di chia, pera e miele",
@@ -367,6 +563,31 @@ const it: BreakfastUi = {
     fromageKiwi: "Formaggio fresco con kiwi e semi di lino",
     croissant: "Croissant e succo d'arancia (per confronto)",
     cornflakes: "Fiocchi di mais con latte (per confronto)",
+  },
+  categories: {
+    quick: "Pronte in cinque minuti",
+    makeAhead: "Preparate la sera prima",
+    savoury: "Colazioni salate",
+    bowls: "Ciotole e frullati",
+    onTheGo: "Da portare via",
+    comparison: "Per confronto: due colazioni povere di fibre",
+  },
+  diets: {
+    vegan: "Vegana",
+    eggFree: "Senza uova",
+    dairyFree: "Senza latticini",
+  },
+  list: {
+    show: "Mostra",
+    all: "Tutte le idee",
+    sort: "Ordina per",
+    page: "Tipo di colazione",
+    fibre: "Più fibre",
+    protein: "Più proteine",
+    kcal: "Meno calorie",
+    count: "{n} idee mostrate",
+    suitable: "Adatta a",
+    tryIt: "Adatta nello strumento",
   },
   groups: {
     cereal: "Cereali o pane",
@@ -416,9 +637,9 @@ const it: BreakfastUi = {
 
 const ptPt: BreakfastUi = {
   ideas: {
-    title: "As nossas ideias de pequeno-almoço comparadas",
+    title: "As {n} ideias, com as fibras, proteínas e calorias",
     intro:
-      "Onze pequenos-almoços, incluindo uma versão medida das cinco ideias acima, com as fibras, as proteínas e as calorias calculadas a partir da tabela oficial de composição Ciqual. Do mais rico ao menos rico em fibras.",
+      "Cada ideia é pesada e calculada com a tabela oficial Ciqual. Ordene-as, mostre só as ideias veganas, sem ovo ou sem laticínios, ou carregue uma na ferramenta abaixo para a ajustar.",
     caption:
       "Fibras, proteínas e energia segundo a tabela Ciqual 2025 da Anses. O café e o chá sem leite não são contabilizados.",
     idea: "Pequeno-almoço",
@@ -429,6 +650,22 @@ const ptPt: BreakfastUi = {
     groups: "Elementos presentes",
   },
   ideaNames: {
+    fromageStrawberries: "Queijo fresco batido com morangos e nozes",
+    rusksOrange: "Tostas integrais com manteiga de amendoim e uma laranja",
+    chiaPudding: "Pudim de chia com bebida de soja e manga",
+    bircher: "Bircher muesli com maçã, avelãs e passas",
+    veganOats: "Aveia da véspera com bebida de soja, banana e manteiga de amendoim",
+    eggsRye: "Dois ovos cozidos com pão de centeio e tomate",
+    hummusToast: "Pão de massa-mãe com húmus, pepino e sementes de abóbora",
+    hamCheeseToast: "Torrada integral com fiambre, emmental e tomate",
+    eggSpinach: "Dois ovos cozidos, espinafres e pão de massa-mãe",
+    radishRye: "Pão de centeio com queijo fresco batido, rabanetes e pimento",
+    eggSoldiers: "Ovo cozido, torrada integral com manteiga e uma laranja",
+    porridgePrunes: "Papas de aveia com leite, ameixas secas e nozes",
+    branBowl: "Iogurte com farelo de trigo, aveia e framboesas",
+    veganSmoothie: "Batido de soja, banana, mirtilos e sementes de linhaça",
+    cocoaOats: "Aveia com cacau, banana e avelãs",
+    bananaAlmonds: "Uma banana, amêndoas e alperces secos",
     overnightOats: "Aveia com leite, framboesas e amêndoas",
     wholemealToast: "Torrada integral com ovo cozido, tomate e azeite",
     yoghurtBowl: "Iogurte com sementes de chia, pera e mel",
@@ -440,6 +677,31 @@ const ptPt: BreakfastUi = {
     fromageKiwi: "Queijo fresco batido com kiwis e sementes de linhaça",
     croissant: "Croissant e sumo de laranja (para comparar)",
     cornflakes: "Flocos de milho com leite (para comparar)",
+  },
+  categories: {
+    quick: "Prontos em cinco minutos",
+    makeAhead: "Preparados na véspera",
+    savoury: "Pequenos-almoços salgados",
+    bowls: "Taças e batidos",
+    onTheGo: "Para levar",
+    comparison: "Para comparar: dois pequenos-almoços pobres em fibra",
+  },
+  diets: {
+    vegan: "Vegano",
+    eggFree: "Sem ovo",
+    dairyFree: "Sem laticínios",
+  },
+  list: {
+    show: "Mostrar",
+    all: "Todas as ideias",
+    sort: "Ordenar por",
+    page: "Tipo de pequeno-almoço",
+    fibre: "Mais fibra",
+    protein: "Mais proteína",
+    kcal: "Menos calorias",
+    count: "{n} ideias mostradas",
+    suitable: "Adequado a",
+    tryIt: "Ajustar na ferramenta",
   },
   groups: {
     cereal: "Cereais ou pão",
@@ -489,9 +751,9 @@ const ptPt: BreakfastUi = {
 
 const pl: BreakfastUi = {
   ideas: {
-    title: "Nasze pomysły na śniadanie w porównaniu",
+    title: "Wszystkie {n} pomysłów z błonnikiem, białkiem i kaloriami",
     intro:
-      "Jedenaście śniadań, w tym odmierzone wersje pięciu powyższych pomysłów, z błonnikiem, białkiem i kaloriami obliczonymi na podstawie oficjalnej tabeli składu żywności Ciqual. Od najbogatszego w błonnik.",
+      "Każdy pomysł jest zważony i policzony według oficjalnej tabeli składu żywności Ciqual. Posortuj je, pokaż tylko wegańskie, bez jajek lub bez nabiału albo wczytaj jeden do narzędzia poniżej, by go dopasować.",
     caption:
       "Błonnik, białko i energia według tabeli Ciqual 2025 agencji Anses. Nie uwzględniono kawy ani herbaty bez mleka.",
     idea: "Śniadanie",
@@ -502,6 +764,22 @@ const pl: BreakfastUi = {
     groups: "Obecne elementy",
   },
   ideaNames: {
+    fromageStrawberries: "Twarożek z truskawkami i orzechami włoskimi",
+    rusksOrange: "Sucharki pełnoziarniste z masłem orzechowym i pomarańczą",
+    chiaPudding: "Pudding chia na napoju sojowym z mango",
+    bircher: "Musli Birchera z jabłkiem, orzechami laskowymi i rodzynkami",
+    veganOats: "Owsianka na noc na napoju sojowym z bananem i masłem orzechowym",
+    eggsRye: "Dwa jajka na twardo z chlebem żytnim i pomidorem",
+    hummusToast: "Chleb na zakwasie z hummusem, ogórkiem i pestkami dyni",
+    hamCheeseToast: "Chleb pełnoziarnisty z szynką, ementalerem i pomidorem",
+    eggSpinach: "Dwa jajka na twardo, szpinak i chleb na zakwasie",
+    radishRye: "Chleb żytni z twarożkiem, rzodkiewką i papryką",
+    eggSoldiers: "Jajko na twardo, pieczywo pełnoziarniste z masłem i pomarańcza",
+    porridgePrunes: "Owsianka na mleku ze śliwkami suszonymi i orzechami",
+    branBowl: "Jogurt z otrębami pszennymi, owsem i malinami",
+    veganSmoothie: "Koktajl sojowy z bananem, borówkami i siemieniem lnianym",
+    cocoaOats: "Owsianka kakaowa z bananem i orzechami laskowymi",
+    bananaAlmonds: "Banan, migdały i suszone morele",
     overnightOats: "Owsianka na noc z mlekiem, malinami i migdałami",
     wholemealToast: "Chleb pełnoziarnisty z jajkiem na twardo, pomidorem i oliwą",
     yoghurtBowl: "Jogurt z nasionami chia, gruszką i miodem",
@@ -513,6 +791,31 @@ const pl: BreakfastUi = {
     fromageKiwi: "Twarożek z kiwi i siemieniem lnianym",
     croissant: "Croissant i sok pomarańczowy (dla porównania)",
     cornflakes: "Płatki kukurydziane z mlekiem (dla porównania)",
+  },
+  categories: {
+    quick: "Gotowe w pięć minut",
+    makeAhead: "Przygotowane wieczorem",
+    savoury: "Śniadania na słono",
+    bowls: "Miski i koktajle",
+    onTheGo: "Na wynos",
+    comparison: "Dla porównania: dwa śniadania ubogie w błonnik",
+  },
+  diets: {
+    vegan: "Wegańskie",
+    eggFree: "Bez jajek",
+    dairyFree: "Bez nabiału",
+  },
+  list: {
+    show: "Pokaż",
+    all: "Wszystkie pomysły",
+    sort: "Sortuj według",
+    page: "Rodzaj śniadania",
+    fibre: "Najwięcej błonnika",
+    protein: "Najwięcej białka",
+    kcal: "Najmniej kalorii",
+    count: "Pokazane pomysły: {n}",
+    suitable: "Odpowiednie dla",
+    tryIt: "Dopasuj w narzędziu",
   },
   groups: {
     cereal: "Zboża lub pieczywo",

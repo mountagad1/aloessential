@@ -1,9 +1,13 @@
 ---
-title: "Healthy breakfast ideas: simple and balanced"
-description: "Savoury or sweet, quick or indulgent: five easy, balanced breakfasts to keep you going until lunch without hunger pangs."
+# English adaptation (docs/seo/content/HEALTHY_BREAKFAST_IDEAS_STRATEGY.md):
+# title, description and the second paragraph differ from the French source on
+# purpose; the five ideas below still follow it. The number in the title must
+# match HEALTHY_IDEA_COUNT in src/data/breakfast.ts.
+title: "25 Healthy Breakfast Ideas, With the Fibre and Protein in Each"
+description: "25 healthy breakfast ideas, from overnight oats to savoury toast, each weighed with its fibre, protein and calories, plus a builder to make your own."
 category: nutrition
 date: 2026-10-23
-updated: 2026-11-25
+updated: 2026-12-20
 tool: breakfast
 cover: /covers/photos/petit-dejeuner-equilibre-fruits-granola.webp
 coverAlt: "Bowl of yoghurt topped with granola, banana, berries and seeds, with a glass of orange juice on a bright table."
@@ -17,6 +21,8 @@ translationReviewer: "Philippe Cros"
 ---
 
 A balanced breakfast is nothing complicated. It rests on three things: fibre, protein and a piece of fruit.
+
+Below are five classics, then [all 25 ideas with the fibre, protein and calories of each](#breakfast-ideas-compared), worked out from official food composition data, and a builder to adjust any of them to your taste.
 
 ## Overnight oats with fruit
 

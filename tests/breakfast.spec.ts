@@ -1,5 +1,6 @@
 import { test, expect } from "./fixtures";
-import { BREAKFAST_FOODS, IDEAS, IDEA_TOTALS, breakfastFood } from "../src/data/breakfast";
+import { readFileSync } from "node:fs";
+import { BREAKFAST_FOODS, CATEGORIES, HEALTHY_IDEA_COUNT, IDEAS, IDEA_TOTALS, breakfastFood, dietsOf } from "../src/data/breakfast";
 import { breakfastTotals, shareOf } from "../src/data/breakfast-calc";
 import { BREAKFAST_HEADINGS, BREAKFAST_UI } from "../src/i18n/breakfast-ui";
 import { FOODS } from "../src/data/fibre";
@@ -22,11 +23,31 @@ test.describe("breakfast data", () => {
     test.skip(testInfo.project.name !== "desktop", "data checks run once");
   });
 
-  test("every idea uses known foods and the table is sorted by fibre", () => {
-    expect(IDEAS).toHaveLength(11);
-    for (const idea of IDEAS) for (const item of idea.items) expect(() => breakfastFood(item.code)).not.toThrow();
-    const fibre = IDEA_TOTALS.map((i) => i.fibre);
-    expect(fibre).toEqual([...fibre].sort((a, b) => b - a));
+  test("every idea uses known foods, has a category and a name in every locale", () => {
+    expect(new Set(IDEAS.map((i) => i.id)).size).toBe(IDEAS.length);
+    for (const idea of IDEAS) {
+      expect(CATEGORIES).toContain(idea.category);
+      for (const item of idea.items) expect(() => breakfastFood(item.code)).not.toThrow();
+      for (const l of LOCALE_CODES) expect(BREAKFAST_UI[l].ideaNames[idea.id], `${l} ${idea.id}`).toBeTruthy();
+    }
+    // The article's five ideas are all there.
+    for (const id of ["overnightOats", "wholemealToast", "yoghurtBowl", "smoothie", "express"]) expect(IDEAS.some((i) => i.id === id)).toBe(true);
+  });
+
+  test("the English title promises exactly the number of healthy ideas listed", () => {
+    expect(HEALTHY_IDEA_COUNT).toBe(IDEAS.length - 2);
+    const md = readFileSync("src/content/articles/en/healthy-breakfast-ideas.md", "utf8");
+    const title = md.match(/^title: "(\d+) /m)?.[1];
+    expect(Number(title)).toBe(HEALTHY_IDEA_COUNT);
+  });
+
+  test("diet tags follow the ingredients", () => {
+    expect(dietsOf([{ code: "32140" }, { code: "18900" }])).toEqual(["vegan", "eggFree", "dairyFree"]);
+    expect(dietsOf([{ code: "19593" }])).toEqual(["eggFree"]);
+    expect(dietsOf([{ code: "22010" }])).toEqual(["dairyFree"]);
+    expect(dietsOf([{ code: "31008" }])).toEqual(["eggFree", "dairyFree"]); // honey: not vegan
+    expect(dietsOf([{ code: "7603" }])).toEqual([]); // croissant: dairy and egg
+    expect(IDEA_TOTALS.find((i) => i.id === "veganSmoothie")?.diets).toContain("vegan");
   });
 
   test("totals scale Ciqual values per 100 g and report the groups present", () => {
@@ -49,8 +70,9 @@ test.describe("breakfast data", () => {
     expect(shareOf(12.5, 25)).toBe(50);
   });
 
-  test("the low-fibre comparisons come last", () => {
+  test("the low-fibre comparisons come last and are the only ones in their group", () => {
     expect(IDEA_TOTALS.slice(-2).map((i) => i.id).sort()).toEqual(["cornflakes", "croissant"]);
+    expect(IDEA_TOTALS.filter((i) => i.category === "comparison").map((i) => i.id).sort()).toEqual(["cornflakes", "croissant"]);
   });
 
   test("builder-only foods have Ciqual values and stay out of the fibre and water tables", () => {
@@ -76,6 +98,25 @@ test.describe("breakfast builder in the article", () => {
       await page.goto(articlePath(locale, slug));
       await expect(page.locator(".breakfast-ideas tbody tr")).toHaveCount(IDEAS.length);
       await expect(page.locator(`.toc a[href="#${BREAKFAST_HEADINGS.builder}"]`)).toHaveCount(1);
+
+      await expect(page.locator(".breakfast-group h3")).toHaveCount(CATEGORIES.length);
+
+      // Vegan filter keeps only vegan ideas; sorting by fibre puts the richest first.
+      await page.locator("#ideas-diet").selectOption("vegan");
+      const vegan = IDEA_TOTALS.filter((i) => i.diets.includes("vegan") && i.category !== "comparison").length;
+      await expect(page.locator("tr[data-idea]:visible")).toHaveCount(vegan);
+      await page.locator("#ideas-diet").selectOption("");
+      await page.locator("#ideas-sort").selectOption("fibre");
+      const richest = [...IDEA_TOTALS].filter((i) => i.category !== "comparison").sort((a, b) => b.fibre - a.fibre)[0];
+      await expect(page.locator("tr[data-idea]:visible").first()).toHaveAttribute("data-idea", richest.id);
+      await expect(page.locator("tr[data-idea]:visible")).toHaveCount(HEALTHY_IDEA_COUNT);
+      await page.locator("#ideas-sort").selectOption("page");
+      await expect(page.locator("tr[data-idea]:visible")).toHaveCount(IDEAS.length);
+
+      // "Adjust in the builder" loads the idea into the builder.
+      await page.locator('tr[data-idea="hummusToast"] .breakfast-try').click();
+      await expect(page.locator("[data-breakfast-items] li")).toHaveCount(4);
+      await page.locator("[data-breakfast-clear]").click();
 
       const builder = page.locator("[data-breakfast]");
       await expect(builder).toBeVisible();

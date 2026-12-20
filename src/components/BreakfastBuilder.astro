@@ -12,6 +12,9 @@ import {
   BREAKFAST_SOURCES,
   DAILY_REFERENCES,
   GROUPS,
+  CATEGORIES,
+  DIETS,
+  HEALTHY_IDEA_COUNT,
   IDEAS,
   IDEA_TOTALS,
   breakfastFood,
@@ -36,6 +39,7 @@ const byName = (codes: typeof BREAKFAST_FOODS) =>
   [...codes].sort((x, y) => x.names[locale].localeCompare(y.names[locale], lang));
 const optionGroups = GROUPS.map((g) => ({ group: g, foods: byName(BREAKFAST_FOODS.filter((f) => f.group === g)) }));
 const extras = byName(BREAKFAST_FOODS.filter((f) => f.group === null));
+const groupedIdeas = CATEGORIES.map((category) => ({ category, ideas: IDEA_TOTALS.filter((i) => i.category === category) }));
 
 const data = {
   lang,
@@ -51,6 +55,8 @@ const data = {
     colon: b.colon,
     groups: b.groups,
     tips: b.builder.tips,
+    count: b.list.count,
+    tryIt: b.list.tryIt,
   },
   references: DAILY_REFERENCES,
   foods: BREAKFAST_FOODS.map((f) => ({ code: f.code, group: f.group, fibre: f.fibre, kcal: f.kcal, protein: f.protein, name: f.names[locale] })),
@@ -59,36 +65,68 @@ const data = {
 ---
 
 <section class="breakfast" aria-labelledby={ids.ideas}>
-  <h2 id={ids.ideas}>{b.ideas.title}</h2>
+  <h2 id={ids.ideas}>{b.ideas.title.replace("{n}", String(HEALTHY_IDEA_COUNT))}</h2>
   <p>{b.ideas.intro}</p>
-  <div class="table-wrap">
-    <table class="composition breakfast-ideas">
-      <caption class="small-print">{b.ideas.caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{b.ideas.idea}</th>
-          <th scope="col">{b.ideas.contents}</th>
-          <th scope="col">{b.ideas.fibre}</th>
-          <th scope="col">{b.ideas.protein}</th>
-          <th scope="col">{b.ideas.kcal}</th>
-          <th scope="col">{b.ideas.groups}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          IDEA_TOTALS.map((idea) => (
-            <tr data-idea={idea.id}>
-              <th scope="row">{b.ideaNames[idea.id]}</th>
-              <td>{idea.items.map((i) => `${i.grams} g ${foodName(i.code)}`).join(" + ")}</td>
-              <td data-fibre>{number.format(idea.fibre)} g</td>
-              <td data-protein>{idea.protein} g</td>
-              <td data-kcal>{idea.kcal} kcal</td>
-              <td>{GROUPS.filter((g) => idea.groups.includes(g)).map((g) => b.groups[g]).join(" · ")}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
+  <form class="tool__form breakfast-list__controls" data-ideas-controls hidden>
+    <div class="tool__field">
+      <label for="ideas-diet">{b.list.show}</label>
+      <select id="ideas-diet" name="diet">
+        <option value="">{b.list.all}</option>
+        {DIETS.map((d) => <option value={d}>{b.diets[d]}</option>)}
+      </select>
+    </div>
+    <div class="tool__field">
+      <label for="ideas-sort">{b.list.sort}</label>
+      <select id="ideas-sort" name="sort">
+        <option value="page">{b.list.page}</option>
+        <option value="fibre">{b.list.fibre}</option>
+        <option value="protein">{b.list.protein}</option>
+        <option value="kcal">{b.list.kcal}</option>
+      </select>
+    </div>
+  </form>
+  <p class="small-print" data-ideas-count aria-live="polite" hidden></p>
+  <p class="small-print">{b.ideas.caption}</p>
+  <div data-ideas-groups>
+    {
+      groupedIdeas.map(({ category, ideas }) => (
+        <div class="breakfast-group" data-category={category}>
+          <h3>{b.categories[category]}</h3>
+          <div class="table-wrap">
+            <table class="composition breakfast-ideas">
+              <thead>
+                <tr>
+                  <th scope="col">{b.ideas.idea}</th>
+                  <th scope="col">{b.ideas.contents}</th>
+                  <th scope="col">{b.ideas.fibre}</th>
+                  <th scope="col">{b.ideas.protein}</th>
+                  <th scope="col">{b.ideas.kcal}</th>
+                  <th scope="col">{b.list.suitable}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ideas.map((idea) => (
+                  <tr
+                    data-idea={idea.id}
+                    data-fibre={idea.fibre}
+                    data-protein={idea.protein}
+                    data-kcal={idea.kcal}
+                    data-diets={idea.diets.join(" ")}
+                  >
+                    <th scope="row">{b.ideaNames[idea.id]}</th>
+                    <td data-label={b.ideas.contents}>{idea.items.map((i) => `${i.grams} g ${foodName(i.code)}`).join(" + ")}</td>
+                    <td data-fibre-cell data-label={b.ideas.fibre}>{number.format(idea.fibre)} g</td>
+                    <td data-protein-cell data-label={b.ideas.protein}>{idea.protein} g</td>
+                    <td data-kcal-cell data-label={b.ideas.kcal}>{idea.kcal} kcal</td>
+                    <td data-label={b.list.suitable}>{idea.diets.map((d) => b.diets[d]).join(", ") || "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -281,5 +319,72 @@ const data = {
 
     root.hidden = false;
     render();
+  }
+  // Ideas list: diet filter, sorting and "adjust in the builder" buttons.
+  const controls = document.querySelector<HTMLFormElement>("[data-ideas-controls]");
+  const groupsBox = document.querySelector<HTMLElement>("[data-ideas-groups]");
+  const countEl = document.querySelector<HTMLElement>("[data-ideas-count]");
+  const builderRoot = document.querySelector<HTMLElement>("[data-breakfast]");
+  if (controls && groupsBox && countEl && builderRoot) {
+    const cfg = JSON.parse(builderRoot.dataset.config ?? "{}") as { text: { count: string; tryIt: string } };
+    const groups = [...groupsBox.querySelectorAll<HTMLElement>(".breakfast-group")];
+    const rows = [...groupsBox.querySelectorAll<HTMLTableRowElement>("tr[data-idea]")];
+    const homes = new Map(rows.map((r) => [r, r.parentElement!]));
+    const original = new Map(rows.map((r, i) => [r, i]));
+
+    // One sorted table, used when sorting by a number.
+    const sortedGroup = groups[0].cloneNode(true) as HTMLElement;
+    sortedGroup.querySelector("h3")?.remove();
+    sortedGroup.dataset.category = "sorted";
+    sortedGroup.querySelector("tbody")!.replaceChildren();
+    sortedGroup.hidden = true;
+    groupsBox.prepend(sortedGroup);
+    const sortedBody = sortedGroup.querySelector("tbody")!;
+
+    for (const row of rows) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "breakfast-try";
+      button.textContent = cfg.text.tryIt;
+      button.addEventListener("click", () => {
+        const select = builderRoot.querySelector<HTMLSelectElement>("#breakfast-idea")!;
+        select.value = row.dataset.idea!;
+        builderRoot.querySelector<HTMLFormElement>("[data-breakfast-load]")!.requestSubmit();
+        builderRoot.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      row.querySelector("th")!.append(button);
+    }
+
+    const update = () => {
+      const data = new FormData(controls);
+      const diet = String(data.get("diet") ?? "");
+      const sort = String(data.get("sort") ?? "page");
+      let shown = 0;
+      for (const row of rows) {
+        const comparison = homes.get(row)!.closest<HTMLElement>(".breakfast-group")!.dataset.category === "comparison";
+        const visible = (!diet || (row.dataset.diets ?? "").split(" ").includes(diet)) && !(sort !== "page" && comparison);
+        row.hidden = !visible;
+        if (visible && !comparison) shown++;
+      }
+      if (sort === "page") {
+        for (const row of [...rows].sort((a, b) => original.get(a)! - original.get(b)!)) homes.get(row)!.append(row);
+        sortedGroup.hidden = true;
+        for (const g of groups) g.hidden = ![...g.querySelectorAll("tr[data-idea]")].some((r) => !(r as HTMLElement).hidden);
+      } else {
+        const key = sort as "fibre" | "protein" | "kcal";
+        const sorted = rows
+          .filter((r) => homes.get(r)!.closest<HTMLElement>(".breakfast-group")!.dataset.category !== "comparison")
+          .sort((a, b) => (key === "kcal" ? 1 : -1) * (Number(a.dataset[key]) - Number(b.dataset[key])));
+        sortedBody.append(...sorted);
+        sortedGroup.hidden = false;
+        for (const g of groups) g.hidden = true;
+      }
+      countEl.textContent = cfg.text.count.replace("{n}", String(shown));
+    };
+    controls.addEventListener("input", update);
+    controls.addEventListener("submit", (e) => e.preventDefault());
+    controls.hidden = false;
+    countEl.hidden = false;
+    update();
   }
 </script>

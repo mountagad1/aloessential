@@ -19,6 +19,7 @@ import JointSupplementsChecker from "./JointSupplementsChecker.astro";
 import { JOINT_SUPPLEMENTS_HEADINGS, JOINT_SUPPLEMENTS_UI } from "../i18n/joint-supplements-ui";
 import { ALOE_LABEL_HEADINGS, ALOE_LABEL_UI } from "../i18n/aloe-label-ui";
 import { BREAKFAST_HEADINGS, BREAKFAST_UI } from "../i18n/breakfast-ui";
+import { HEALTHY_IDEA_COUNT } from "../data/breakfast";
 import { MORNING_HEADINGS, MORNING_UI } from "../i18n/morning-ui";
 import { productsForArticle } from "../lib/products";
 import { articleLd, breadcrumbLd, coverShareImage, organizationLd } from "../lib/seo";
@@ -44,7 +45,7 @@ const tool = article.data.tool;
 const toolHeadings =
   tool === "breakfast"
     ? [
-        { depth: 2, slug: BREAKFAST_HEADINGS.ideas, text: BREAKFAST_UI[locale].ideas.title },
+        { depth: 2, slug: BREAKFAST_HEADINGS.ideas, text: BREAKFAST_UI[locale].ideas.title.replace("{n}", String(HEALTHY_IDEA_COUNT)) },
         { depth: 2, slug: BREAKFAST_HEADINGS.builder, text: BREAKFAST_UI[locale].builder.title },
         { depth: 2, slug: BREAKFAST_HEADINGS.method, text: BREAKFAST_UI[locale].method.title },
       ]
