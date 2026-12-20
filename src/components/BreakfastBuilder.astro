@@ -22,9 +22,11 @@ import {
 
 interface Props {
   locale: Locale;
+  /** The high-fibre breakfast article in this locale, when published. */
+  fibreSpoke?: { path: string; title: string };
 }
 
-const { locale } = Astro.props;
+const { locale, fibreSpoke } = Astro.props;
 const b = BREAKFAST_UI[locale];
 const lang = LOCALES[locale].dateLocale;
 const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
@@ -87,6 +89,7 @@ const data = {
   </form>
   <p class="small-print" data-ideas-count aria-live="polite" hidden></p>
   <p class="small-print">{b.ideas.caption}</p>
+  {fibreSpoke && <p class="breakfast-spoke">→ <a href={fibreSpoke.path}>{fibreSpoke.title}</a></p>}
   <div data-ideas-groups>
     {
       groupedIdeas.map(({ category, ideas }) => (

@@ -385,7 +385,8 @@ test.describe("localized pages (static scan)", () => {
     // and the 14 published product translations with their 4 French sources and 5 listings (23 pages, /produits/ already counted),
     // plus the published articles and categories of all six locales with their French sources,
     // and the three tools (aloe vera watering planner, water calculator, fibre table) in all seven locales (21 pages).
-    expect(annotated).toBe(21 + 4 + REAL_ANNOTATED + 22 + 21);
+    // plus the high-fibre breakfast article, published in French and English only (2 pages).
+    expect(annotated).toBe(21 + 4 + REAL_ANNOTATED + 22 + 21 + 2);
     expect(alternatesOf(read("produits/produit-demo"))).toEqual({
       fr: `${ORIGIN}/produits/produit-demo/`,
       it: `${ORIGIN}/it/prodotti/prodotto-demo/`,

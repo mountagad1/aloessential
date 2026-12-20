@@ -50,9 +50,10 @@ const articles = defineCollection({
        * "breakfast" (src/components/BreakfastBuilder.astro), "morning"
        * (src/components/MorningPlanner.astro), "aloeLabel"
        * (src/components/AloeLabelChecker.astro) or "jointSupplements"
-       * (src/components/JointSupplementsChecker.astro).
+       * (src/components/JointSupplementsChecker.astro), "fibreBreakfast"
+       * (src/components/FibreBreakfast.astro).
        */
-      tool: z.enum(["breakfast", "morning", "aloeLabel", "jointSupplements"]).optional(),
+      tool: z.enum(["breakfast", "morning", "aloeLabel", "jointSupplements", "fibreBreakfast"]).optional(),
       /** LR products discussed in the article; only published ones are shown. */
       products: z.array(reference("products")).default([]),
       /** Byline. Defaults to the site's writer and reviewer (src/data/site.ts). */

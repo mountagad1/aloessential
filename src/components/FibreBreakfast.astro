@@ -1,0 +1,105 @@
+---
+/*
+ * High-fibre breakfasts and fibre boosters, shown at the end of the
+ * high-fibre breakfast article (front matter `tool: fibreBreakfast`). Static
+ * HTML only, generated from the same data as the breakfast builder
+ * (src/data/breakfast.ts) and the fibre table (src/data/fibre.ts), so the
+ * numbers always match those pages.
+ */
+import { LOCALES, articlePath, type Locale } from "../i18n/locales";
+import { FIBRE_BREAKFAST_HEADINGS, FIBRE_BREAKFAST_UI } from "../i18n/fibre-breakfast-ui";
+import { HEALTHY_IDEA_COUNT, IDEA_TOTALS, breakfastFood } from "../data/breakfast";
+import { DAILY_REFERENCES, FOODS } from "../data/fibre";
+import { BREAKFAST_HEADINGS, BREAKFAST_UI } from "../i18n/breakfast-ui";
+import { FIBRE_BOOSTERS, HIGH_FIBRE_MIN, highFibreBreakfasts } from "../data/fibre-breakfast";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const f = FIBRE_BREAKFAST_UI[locale];
+if (!f) throw new Error(`No high-fibre breakfast text for locale ${locale}`);
+const names = BREAKFAST_UI[locale].ideaNames;
+const lang = LOCALES[locale].dateLocale;
+const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+const ids = FIBRE_BREAKFAST_HEADINGS;
+const fill = (s: string) =>
+  s.replace("{n}", String(ideas.length)).replace("{min}", String(HIGH_FIBRE_MIN)).replace("{efsa}", String(DAILY_REFERENCES.efsa)).replace("{count}", String(HEALTHY_IDEA_COUNT));
+
+const ideas = highFibreBreakfasts(IDEA_TOTALS);
+const foodName = (code: string) => {
+  const name = breakfastFood(code).names[locale];
+  return locale === "de" ? name : name.toLocaleLowerCase(lang);
+};
+const boosters = FIBRE_BOOSTERS.map((code) => FOODS.find((x) => x.code === code)!).sort((a, b) => b.fibrePerPortion - a.fibrePerPortion);
+const hub = `${articlePath(locale, f.hubArticle)}#${BREAKFAST_HEADINGS.ideas}`;
+---
+
+<section aria-labelledby={ids.ideas}>
+  <h2 id={ids.ideas}>{fill(f.ideas.title)}</h2>
+  <p>{fill(f.ideas.intro)}</p>
+  <div class="table-wrap">
+    <table class="composition breakfast-ideas fibre-breakfasts">
+      <caption class="small-print">{f.ideas.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{f.ideas.idea}</th>
+          <th scope="col">{f.ideas.contents}</th>
+          <th scope="col">{f.ideas.fibre}</th>
+          <th scope="col">{fill(f.ideas.share)}</th>
+          <th scope="col">{f.ideas.protein}</th>
+          <th scope="col">{f.ideas.kcal}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          ideas.map((i) => (
+            <tr data-idea={i.id}>
+              <th scope="row">{names[i.id]}</th>
+              <td data-label={f.ideas.contents}>{i.items.map((x) => `${x.grams} g ${foodName(x.code)}`).join(" + ")}</td>
+              <td data-fibre-cell data-label={f.ideas.fibre}>{number.format(i.fibre)} g</td>
+              <td data-label={fill(f.ideas.share)}>{Math.round((i.fibre / DAILY_REFERENCES.efsa) * 100)} %</td>
+              <td data-protein-cell data-label={f.ideas.protein}>{i.protein} g</td>
+              <td data-kcal-cell data-label={f.ideas.kcal}>{i.kcal} kcal</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p><a href={hub}>{fill(f.ideas.more)}</a></p>
+</section>
+
+<section aria-labelledby={ids.boosters}>
+  <h2 id={ids.boosters}>{f.boosters.title}</h2>
+  <p>{f.boosters.intro}</p>
+  <div class="table-wrap">
+    <table class="composition fibre-boosters">
+      <caption class="small-print">{f.boosters.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{f.boosters.food}</th>
+          <th scope="col">{f.boosters.portion}</th>
+          <th scope="col">{f.boosters.perPortion}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          boosters.map((food) => (
+            <tr data-code={food.code}>
+              <th scope="row">{food.names[locale]}</th>
+              <td>{food.portion} g</td>
+              <td>{number.format(food.fibrePerPortion)} g</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby={ids.method}>
+  <h2 id={ids.method}>{f.method.title}</h2>
+  {f.method.text.map((p) => <p>{fill(p)}</p>)}
+</section>

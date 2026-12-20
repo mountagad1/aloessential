@@ -82,6 +82,19 @@ article already is, which the translation workflow must record
 matter comment).
 
 ### Phase 2: win the long tail around the hub (weeks 3–8)
+
+**Status 2026-12-20:** OpenSEO still has 0 credits, so no volumes yet.
+Google autocomplete (free, no volumes) confirms people type "high fiber
+breakfast ideas", "high protein breakfast no eggs", "breakfast without eggs
+or dairy", "vegan breakfast ideas high protein" and "healthy breakfast on the
+go". Spoke 1 is built on the site's strongest data, fibre:
+`petit-dejeuner-riche-en-fibres` (French, published on push) and
+`en/high-fibre-breakfast-ideas` (English, reviewed by Philippe Cros).
+It lists the breakfasts reaching 8 g of fibre (our benchmark, stated as such)
+and the foods that add the most fibre per serving, both generated from the
+same data as the hub, and links both ways with the hub. Not chosen: "high
+protein breakfast" (our ideas top out around 20 g, a weak answer) and
+weight-loss angles (health-claim risk). Next spokes wait for volumes.
 Spoke articles or sections that link to the hub and the builder, chosen from
 real demand. **Owner action: OpenSEO credits are at 0**, so keyword volumes
 must be pulled first (estimate ≤ 300 credits for 30 keywords). Candidates:
