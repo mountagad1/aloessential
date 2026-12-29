@@ -40,7 +40,7 @@
   - 0 broken links;
   - translations not stale;
   - tests pass.
-- **Status:** changes prepared on 2026-10-26, not yet deployed. The 28-day window starts on the deployment date, which is recorded here once the owner publishes.
+- **Status:** deployed 2026-10-27. **Closed 2026-12-22 as inconclusive** (`docs/growth/reviews/2026-12-22.md` §2): the test-minus-control difference was 0, +36, −14 and +5 points depending on the window and on excluding the four articles that received tools, on samples of a few dozen impressions. The links stay (useful to readers, guardrails held). No causal claim.
 - **Test group (French source → link added from):**
   - aloe-vera-a-boire-comment-choisir ← jus-aloe-vera-science (French only; the translations already had it)
   - aloe-vera-bienfaits-peau ← choisir-gel-aloe-vera, routine-peau-apres-soleil
