@@ -5,7 +5,8 @@ title: "How to grow aloe vera in a pot: a simple guide"
 description: "Light, compost, watering, winter, offsets to repot: how to keep an aloe vera thriving indoors, and the mistakes that make it rot."
 category: conseils
 date: 2026-10-22
-updated: 2026-10-27
+updated: 2026-12-30
+tool: repotting
 cover: /covers/photos/cultiver-aloe-vera-en-pot-guide.webp
 coverAlt: "Aloe vera in a pot by a bright window, with free-draining compost, a young offset and repotting tools."
 coverTitle: "How to grow aloe vera in a pot: a simple guide"

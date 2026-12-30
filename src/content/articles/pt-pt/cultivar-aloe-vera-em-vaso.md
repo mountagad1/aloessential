@@ -5,7 +5,8 @@ title: "Cultivar aloe vera em vaso: o guia simples"
 description: "Luz, substrato, rega, inverno, rebentos para transplantar: como manter um aloe vera em forma em casa, e os erros que o fazem apodrecer."
 category: conseils
 date: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-30
+tool: repotting
 cover: /covers/photos/cultiver-aloe-vera-en-pot-guide.webp
 coverAlt: "Aloe vera num vaso junto a uma janela luminosa, com substrato drenante, um rebento jovem e material para transplantar."
 coverTitle: "Cultivar aloe vera em vaso: o guia simples"

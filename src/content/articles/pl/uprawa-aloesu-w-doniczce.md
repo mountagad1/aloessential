@@ -5,7 +5,8 @@ title: "Uprawa aloesu w doniczce: prosty poradnik"
 description: "Światło, podłoże, podlewanie, zimowanie, odrosty do przesadzenia: jak dbać o aloes w domu i jakie błędy sprawiają, że gnije."
 category: conseils
 date: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-30
+tool: repotting
 cover: /covers/photos/cultiver-aloe-vera-en-pot-guide.webp
 coverAlt: "Aloes w doniczce przy jasnym oknie, z przepuszczalnym podłożem, młodym odrostem i narzędziami do przesadzania."
 coverTitle: "Uprawa aloesu w doniczce: prosty poradnik"

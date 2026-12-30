@@ -3,7 +3,8 @@ title: "Cultiver un aloe vera en pot : le guide simple"
 description: "Lumière, terre, arrosage, hiver, rejets à replanter : tout pour garder un aloe vera en pleine forme à la maison, et les erreurs qui le font pourrir."
 category: conseils
 date: 2026-10-16
-updated: 2026-10-27
+updated: 2026-12-30
+tool: repotting
 cover: /covers/photos/cultiver-aloe-vera-en-pot-guide.webp
 coverAlt: "Aloe vera en pot près d’une fenêtre lumineuse, avec terreau drainant, jeune rejet et matériel de rempotage."
 coverTitle: "Cultiver un aloe vera en pot : le guide simple"

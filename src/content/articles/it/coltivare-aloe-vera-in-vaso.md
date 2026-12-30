@@ -6,7 +6,8 @@ title: "Coltivare l'aloe vera in vaso: la guida semplice"
 description: "Luce, terriccio, annaffiature, inverno, polloni da trapiantare: come mantenere in forma un'aloe vera in casa, e gli errori che la fanno marcire."
 category: conseils
 date: 2026-10-22
-updated: 2026-10-27
+updated: 2026-12-30
+tool: repotting
 cover: /covers/photos/cultiver-aloe-vera-en-pot-guide.webp
 coverAlt: "Aloe vera in vaso vicino a una finestra luminosa, con terriccio drenante, un giovane pollone e attrezzi per il rinvaso."
 coverTitle: "Coltivare l'aloe vera in vaso: la guida semplice"

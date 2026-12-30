@@ -17,6 +17,8 @@ import MorningPlanner from "./MorningPlanner.astro";
 import AloeLabelChecker from "./AloeLabelChecker.astro";
 import JointSupplementsChecker from "./JointSupplementsChecker.astro";
 import FibreBreakfast from "./FibreBreakfast.astro";
+import RepottingCalculator from "./RepottingCalculator.astro";
+import { REPOTTING_HEADINGS, REPOTTING_UI } from "../i18n/repotting-ui";
 import { FIBRE_BREAKFAST_HEADINGS, FIBRE_BREAKFAST_UI } from "../i18n/fibre-breakfast-ui";
 import { JOINT_SUPPLEMENTS_HEADINGS, JOINT_SUPPLEMENTS_UI } from "../i18n/joint-supplements-ui";
 import { ALOE_LABEL_HEADINGS, ALOE_LABEL_UI } from "../i18n/aloe-label-ui";
@@ -82,7 +84,13 @@ const toolHeadings =
                 { depth: 2, slug: FIBRE_BREAKFAST_HEADINGS.boosters, text: FIBRE_BREAKFAST_UI[locale]!.boosters.title },
                 { depth: 2, slug: FIBRE_BREAKFAST_HEADINGS.method, text: FIBRE_BREAKFAST_UI[locale]!.method.title },
               ]
-            : [];
+            : tool === "repotting"
+              ? [
+                  { depth: 2, slug: REPOTTING_HEADINGS.table, text: REPOTTING_UI[locale].table.title },
+                  { depth: 2, slug: REPOTTING_HEADINGS.calculator, text: REPOTTING_UI[locale].calc.title },
+                  { depth: 2, slug: REPOTTING_HEADINGS.method, text: REPOTTING_UI[locale].method.title },
+                ]
+              : [];
 const headings = [...bodyHeadings, ...toolHeadings];
 // The breakfast hub links to the high-fibre breakfast article where it is published in this locale.
 const fibreSpoke =
@@ -194,6 +202,7 @@ const related = [...others.filter((a) => a.data.category === category), ...other
         {tool === "aloeLabel" && <AloeLabelChecker locale={locale} />}
         {tool === "jointSupplements" && <JointSupplementsChecker locale={locale} />}
         {tool === "fibreBreakfast" && <FibreBreakfast locale={locale} />}
+        {tool === "repotting" && <RepottingCalculator locale={locale} />}
         {
           article.data.sources.length > 0 && (
             <section class="sources" aria-labelledby="sources-title">

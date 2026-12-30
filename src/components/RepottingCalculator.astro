@@ -1,0 +1,196 @@
+---
+/*
+ * Pot size table and aloe vera repotting calculator (backlog EAM-09), shown at
+ * the end of the "grow aloe vera in a pot" article in every locale (front
+ * matter `tool: repotting`). The table and method are static HTML; the
+ * calculator runs in the browser (src/data/repotting.ts).
+ */
+import { LOCALES, type Locale } from "../i18n/locales";
+import { REPOTTING_HEADINGS, REPOTTING_UI } from "../i18n/repotting-ui";
+import { REASONS, SHAPES, SOURCES_CHECKED, TABLE_DIAMETERS, mix, newPotRange, potVolumeLitres, roundLitres } from "../data/repotting";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const r = REPOTTING_UI[locale];
+const ids = REPOTTING_HEADINGS;
+const lang = LOCALES[locale].dateLocale;
+const checked = new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(SOURCES_CHECKED));
+const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+const unit = locale === "pl" ? "l" : "L";
+const rows = TABLE_DIAMETERS.map((d) => {
+  const pot = newPotRange(d)!;
+  const litres = potVolumeLitres(pot.max, "round")!;
+  return {
+    d,
+    pot: `${pot.min}–${pot.max} cm`,
+    litres: `${num.format(roundLitres(litres))} ${unit}`,
+    grit: `${num.format(mix(litres).grit)} ${unit}`,
+  };
+});
+const monthName = new Intl.DateTimeFormat(lang, { month: "long", timeZone: "UTC" });
+const months = Array.from({ length: 12 }, (_, i) => ({ value: i + 1, label: monthName.format(new Date(Date.UTC(2026, i, 1))) }));
+
+const config = {
+  lang,
+  unit,
+  timings: r.calc.timings,
+  potLine: r.calc.potLine,
+  potNote: r.calc.potNote,
+  volumeLine: r.calc.volumeLine,
+  mixLine: r.calc.mixLine,
+};
+---
+
+<section aria-labelledby={ids.table}>
+  <h2 id={ids.table}>{r.table.title}</h2>
+  <p>{r.table.intro}</p>
+  <div class="table-wrap">
+    <table class="composition repotting-table">
+      <caption class="small-print">{r.table.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{r.table.current}</th>
+          <th scope="col">{r.table.newPot}</th>
+          <th scope="col">{r.table.litres}</th>
+          <th scope="col">{r.table.grit}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              <th scope="row">{row.d} cm</th>
+              <td>{row.pot}</td>
+              <td>{row.litres}</td>
+              <td>{row.grit}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tool repotting" aria-labelledby={ids.calculator}>
+  <h2 id={ids.calculator}>{r.calc.title}</h2>
+  <noscript><p>{r.calc.noscript}</p></noscript>
+  <div data-repotting data-config={JSON.stringify(config)} hidden>
+    <p>{r.calc.intro}</p>
+    <form class="tool__form" data-repotting-form>
+      <div class="tool__field">
+        <label for="repot-diameter">{r.calc.diameter}</label>
+        <input id="repot-diameter" name="diameter" type="number" min="3" max="80" step="0.5" inputmode="decimal" required />
+      </div>
+      <div class="tool__field">
+        <label for="repot-height">{r.calc.height}</label>
+        <input id="repot-height" name="height" type="number" min="3" max="80" step="0.5" inputmode="decimal" />
+      </div>
+      <fieldset class="tool__choices">
+        <legend>{r.calc.shape}</legend>
+        {
+          SHAPES.map((s, i) => (
+            <label>
+              <input type="radio" name="shape" value={s} checked={i === 0} />
+              {r.calc.shapes[s]}
+            </label>
+          ))
+        }
+      </fieldset>
+      <fieldset class="tool__choices">
+        <legend>{r.calc.reasonsLegend}</legend>
+        {
+          REASONS.map((reason) => (
+            <label>
+              <input type="checkbox" name="reason" value={reason} />
+              {r.calc.reasons[reason]}
+            </label>
+          ))
+        }
+      </fieldset>
+      <div class="tool__field">
+        <label for="repot-month">{r.calc.month}</label>
+        <select id="repot-month" name="month">
+          {months.map((m) => <option value={m.value}>{m.label}</option>)}
+        </select>
+      </div>
+      <button class="btn" type="submit">{r.calc.submit}</button>
+    </form>
+    <div class="tool__result" data-repotting-result aria-live="polite" hidden>
+      <p class="tool__headline" data-repotting-timing></p>
+      <p data-repotting-pot></p>
+      <p class="small-print">{r.calc.potNote}</p>
+      <p data-repotting-volume></p>
+      <p data-repotting-mix></p>
+      <p class="small-print">{r.calc.cactusNote}</p>
+      <h3>{r.calc.stepsTitle}</h3>
+      <ol class="repotting__steps">
+        {r.calc.steps.map((s) => <li>{s}</li>)}
+        {r.calc.offsetSteps.map((s) => <li data-repotting-offset hidden>{s}</li>)}
+      </ol>
+      <p>{r.calc.watering} <a href={r.wateringPath}>{r.calc.wateringLink}</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby={ids.method}>
+  <h2 id={ids.method}>{r.method.title}</h2>
+  {r.method.text.map((p) => <p>{p}</p>)}
+  <p class="small-print">{r.method.checked.replace("{date}", checked)}</p>
+</section>
+
+<script>
+  import { plan, type Reason, type Shape, type Timing } from "../data/repotting";
+
+  type Config = {
+    lang: string;
+    unit: string;
+    timings: Record<Timing, string>;
+    potLine: string;
+    volumeLine: string;
+    mixLine: string;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-repotting]");
+  if (root) {
+    const c = JSON.parse(root.dataset.config ?? "{}") as Config;
+    const form = root.querySelector<HTMLFormElement>("[data-repotting-form]")!;
+    const result = root.querySelector<HTMLElement>("[data-repotting-result]")!;
+    const month = form.querySelector<HTMLSelectElement>("#repot-month")!;
+    month.value = String(new Date().getMonth() + 1);
+    const n = new Intl.NumberFormat(c.lang, { maximumFractionDigits: 1 });
+    const fill = (template: string, values: Record<string, string | number>) =>
+      template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ""));
+    const num = (v: FormDataEntryValue | null) => Number(String(v ?? "").replace(",", "."));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const height = num(data.get("height"));
+      const p = plan({
+        rootBallCm: num(data.get("diameter")),
+        heightCm: height > 0 ? height : undefined,
+        shape: String(data.get("shape") ?? "round") as Shape,
+        reasons: data.getAll("reason").map(String) as Reason[],
+        month: Number(data.get("month")),
+      });
+      if (!p) return;
+      const timing = result.querySelector<HTMLElement>("[data-repotting-timing]")!;
+      timing.textContent = c.timings[p.timing];
+      timing.dataset.timing = p.timing;
+      result.querySelector("[data-repotting-pot]")!.textContent = fill(c.potLine, p.pot);
+      result.querySelector("[data-repotting-volume]")!.textContent = fill(c.volumeLine, { min: n.format(p.litres.min), max: n.format(p.litres.max) });
+      result.querySelector("[data-repotting-mix]")!.textContent = fill(c.mixLine, {
+        max: n.format(p.litres.max),
+        compost: n.format(p.mix.compost),
+        grit: n.format(p.mix.grit),
+      });
+      for (const li of result.querySelectorAll<HTMLElement>("[data-repotting-offset]")) li.hidden = !p.offsets;
+      result.hidden = false;
+    });
+
+    root.hidden = false;
+  }
+</script>

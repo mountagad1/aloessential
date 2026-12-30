@@ -5,7 +5,8 @@ title: "Cultivar aloe vera en maceta: la guía sencilla"
 description: "Luz, sustrato, riego, invierno, hijuelos para trasplantar: cómo mantener en forma un aloe vera en casa, y los errores que lo pudren."
 category: conseils
 date: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-30
+tool: repotting
 cover: /covers/photos/cultiver-aloe-vera-en-pot-guide.webp
 coverAlt: "Aloe vera en maceta junto a una ventana luminosa, con sustrato drenante, un hijuelo joven y material para trasplantar."
 coverTitle: "Cultivar aloe vera en maceta: la guía sencilla"

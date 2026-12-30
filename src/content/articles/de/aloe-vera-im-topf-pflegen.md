@@ -5,7 +5,8 @@ title: "Aloe vera im Topf pflegen: der einfache Ratgeber"
 description: "Licht, Erde, Gießen, Überwinterung, Ableger: so bleibt eine Aloe vera im Haus gesund, und diese Fehler lassen sie faulen."
 category: conseils
 date: 2026-10-22
-updated: 2026-10-27
+updated: 2026-12-30
+tool: repotting
 cover: /covers/photos/cultiver-aloe-vera-en-pot-guide.webp
 coverAlt: "Aloe vera im Topf an einem hellen Fenster, mit durchlässiger Erde, einem jungen Ableger und Werkzeug zum Umtopfen."
 coverTitle: "Aloe vera im Topf: der einfache Leitfaden"

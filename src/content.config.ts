@@ -53,7 +53,7 @@ const articles = defineCollection({
        * (src/components/JointSupplementsChecker.astro), "fibreBreakfast"
        * (src/components/FibreBreakfast.astro).
        */
-      tool: z.enum(["breakfast", "morning", "aloeLabel", "jointSupplements", "fibreBreakfast"]).optional(),
+      tool: z.enum(["breakfast", "morning", "aloeLabel", "jointSupplements", "fibreBreakfast", "repotting"]).optional(),
       /** LR products discussed in the article; only published ones are shown. */
       products: z.array(reference("products")).default([]),
       /** Byline. Defaults to the site's writer and reviewer (src/data/site.ts). */
