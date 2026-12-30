@@ -10,6 +10,8 @@ title: "Digestion, liver, detox: what supplements can really promise"
 description: "Detox plans, probiotics, liver herbs: what UK rules allow, what a good diet already does well, and when to see your GP."
 category: sante
 date: 2026-10-23
+updated: 2026-12-30
+tool: liverCheck
 cover: /covers/photos/digestion-foie-detox-complements-guide.webp
 coverAlt: "Fresh aloe vera, a plant-based drink, lemon, ginger and herbs on a bright worktop, with an anatomical illustration of the liver and digestive system."
 coverTitle: "Digestion, liver and detox: choosing supplements wisely"

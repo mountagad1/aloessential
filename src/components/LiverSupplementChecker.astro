@@ -1,0 +1,193 @@
+---
+/*
+ * Ingredient table and liver/digestion supplement label checker (backlog
+ * EAM-11), shown at the end of the "digestion, liver, detox" article in every
+ * locale (front matter `tool: liverCheck`). The table and method are static
+ * HTML; the checker runs in the browser (src/data/liver-check.ts).
+ */
+import { LOCALES, type Locale } from "../i18n/locales";
+import { LIVER_CHECK_HEADINGS, LIVER_CHECK_UI } from "../i18n/liver-check-ui";
+import { CHECKED_ON, INGREDIENTS, WORDS } from "../data/liver-check";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const l = LIVER_CHECK_UI[locale];
+const ids = LIVER_CHECK_HEADINGS;
+const lang = LOCALES[locale].dateLocale;
+const checked = new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(new Date(CHECKED_ON));
+const rows = INGREDIENTS.map((i) => ({ ...i, text: l.table.rows[i.id as keyof typeof l.table.rows] }));
+const names = Object.fromEntries(rows.map((r) => [r.id, r.text.name]));
+
+const config = {
+  lang,
+  names,
+  levels: l.checker.levels,
+  verdicts: l.checker.verdicts,
+  notes: l.checker.notes,
+  wordNotes: l.checker.wordNotes,
+  words: l.checker.words,
+  empty: l.checker.empty,
+};
+---
+
+<section aria-labelledby={ids.table}>
+  <h2 id={ids.table}>{l.table.title}</h2>
+  <p>{l.table.intro}</p>
+  <div class="table-wrap">
+    <table class="composition liver-table">
+      <caption class="small-print">{l.table.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{l.table.ingredient}</th>
+          <th scope="col">{l.table.status}</th>
+          <th scope="col">{l.table.claim}</th>
+          <th scope="col">{l.table.condition}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr data-status={r.status}>
+              <th scope="row">{r.text.name}</th>
+              <td>{l.table.statuses[r.status]}</td>
+              <td>{r.text.claim}</td>
+              <td>{r.text.condition}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tool liver-check" aria-labelledby={ids.checker}>
+  <h2 id={ids.checker}>{l.checker.title}</h2>
+  <noscript><p>{l.checker.noscript}</p></noscript>
+  <div data-liver-check data-config={JSON.stringify(config)} hidden>
+    <p>{l.checker.intro}</p>
+    <form class="tool__form liver-check__form" data-liver-form>
+      <fieldset class="tool__choices">
+        <legend>{l.checker.ingredientsLegend}</legend>
+        {
+          rows.map((r) => (
+            <div class="liver-check__ingredient">
+              <label>
+                <input type="checkbox" name="ingredient" value={r.id} />
+                {r.text.name}
+              </label>
+              {r.min && (
+                <div class="tool__field liver-check__amount" data-liver-amount={r.id} hidden>
+                  <label for={`liver-${r.id}`}>{l.checker.amount.replace("{unit}", r.min.unit)}</label>
+                  <input id={`liver-${r.id}`} name={`amount-${r.id}`} type="number" min="0" step="any" inputmode="decimal" />
+                </div>
+              )}
+            </div>
+          ))
+        }
+      </fieldset>
+      <fieldset class="tool__choices">
+        <legend>{l.checker.wordsLegend}</legend>
+        {
+          WORDS.map((w) => (
+            <label>
+              <input type="checkbox" name="word" value={w} />
+              {l.checker.words[w]}
+            </label>
+          ))
+        }
+      </fieldset>
+      <button class="btn" type="submit">{l.checker.submit}</button>
+    </form>
+    <div class="tool__result" data-liver-result aria-live="polite" hidden>
+      <p class="tool__headline" data-liver-verdict></p>
+      <ul class="aloe-label__findings" data-liver-findings></ul>
+      <p class="small-print">{l.checker.reminder}</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby={ids.method}>
+  <h2 id={ids.method}>{l.method.title}</h2>
+  {l.method.text.map((p) => <p>{p}</p>)}
+  <p class="small-print">{l.method.checked.replace("{date}", checked)}</p>
+</section>
+
+<script>
+  import { checkLabel, ingredient, verdict, type Level, type Word } from "../data/liver-check";
+
+  type Config = {
+    lang: string;
+    names: Record<string, string>;
+    levels: Record<Level, string>;
+    verdicts: Record<Level, string>;
+    notes: Record<string, string>;
+    wordNotes: Record<Word, string>;
+    words: Record<Word, string>;
+    empty: string;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-liver-check]");
+  if (root) {
+    const c = JSON.parse(root.dataset.config ?? "{}") as Config;
+    const form = root.querySelector<HTMLFormElement>("[data-liver-form]")!;
+    const result = root.querySelector<HTMLElement>("[data-liver-result]")!;
+    const fmt = new Intl.NumberFormat(c.lang, { maximumFractionDigits: 3 });
+    const fill = (template: string, values: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
+    const num = (v: FormDataEntryValue | null) => (v === null || String(v).trim() === "" ? undefined : Number(String(v).replace(",", ".")));
+
+    // Show the amount field of a ticked ingredient that has a minimum.
+    form.addEventListener("change", (e) => {
+      const input = e.target as HTMLInputElement;
+      if (input.name !== "ingredient") return;
+      const field = form.querySelector<HTMLElement>(`[data-liver-amount="${input.value}"]`);
+      if (field) field.hidden = !input.checked;
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const ticked: Record<string, number | undefined> = {};
+      for (const id of data.getAll("ingredient").map(String)) ticked[id] = num(data.get(`amount-${id}`));
+      const words = data.getAll("word").map(String) as Word[];
+      const findings = checkLabel(ticked, words);
+      const overall = verdict(findings);
+      const headline = result.querySelector<HTMLElement>("[data-liver-verdict]")!;
+      const list = result.querySelector("[data-liver-findings]")!;
+      if (!overall) {
+        headline.textContent = c.empty;
+        delete headline.dataset.level;
+        list.replaceChildren();
+        result.hidden = false;
+        return;
+      }
+      headline.textContent = c.verdicts[overall];
+      headline.dataset.level = overall;
+      const order: Level[] = ["stop", "check", "good"];
+      const sorted = [...findings].sort((x, y) => order.indexOf(x.level) - order.indexOf(y.level));
+      list.replaceChildren(
+        ...sorted.map((f) => {
+          const li = document.createElement("li");
+          li.className = `aloe-label__finding aloe-label__finding--${f.level}`;
+          li.dataset.level = f.level;
+          li.dataset.key = f.key;
+          const badge = document.createElement("strong");
+          badge.textContent = `${c.levels[f.level]} · `;
+          let text: string;
+          if (f.kind === "word") text = `${c.words[f.key as Word]}. ${c.wordNotes[f.key as Word]}`;
+          else {
+            const min = ingredient(f.key)?.min;
+            text = fill(c.notes[f.note], { name: c.names[f.key], min: min ? fmt.format(min.value) : "", unit: min?.unit ?? "" });
+          }
+          li.append(badge, text);
+          return li;
+        }),
+      );
+      result.hidden = false;
+    });
+
+    root.hidden = false;
+  }
+</script>

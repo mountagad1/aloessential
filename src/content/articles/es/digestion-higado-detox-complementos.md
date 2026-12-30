@@ -7,6 +7,8 @@ title: "Digestión, hígado, detox: qué prometen los complementos"
 description: "Curas detox, probióticos, plantas para el hígado: lo que dice la normativa europea, lo que la alimentación ya hace bien y cuándo consultar."
 category: sante
 date: 2026-10-23
+updated: 2026-12-30
+tool: liverCheck
 cover: /covers/photos/digestion-foie-detox-complements-guide.webp
 coverAlt: "Aloe vera fresco, bebida vegetal, limón, jengibre y hierbas aromáticas sobre una encimera luminosa, con una ilustración anatómica del hígado y del aparato digestivo."
 coverTitle: "Digestión, hígado y detox: elegir bien los complementos"

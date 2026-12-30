@@ -14,6 +14,8 @@ title: "Digestione, fegato, detox: cosa promettono gli integratori"
 description: "Cure detox, probiotici, piante per il fegato: cosa dicono le regole europee e italiane, cosa fa già benissimo l'alimentazione e quando rivolgersi al medico."
 category: sante
 date: 2026-10-23
+updated: 2026-12-30
+tool: liverCheck
 cover: /covers/photos/digestion-foie-detox-complements-guide.webp
 coverAlt: "Aloe vera fresca, bevanda vegetale, limone, zenzero ed erbe aromatiche su un piano di lavoro luminoso, con un'illustrazione anatomica del fegato e dell'apparato digerente."
 coverTitle: "Digestione, fegato e detox: scegliere bene gli integratori"

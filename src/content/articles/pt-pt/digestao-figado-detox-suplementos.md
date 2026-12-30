@@ -7,6 +7,8 @@ title: "Digestão, fígado, detox: o que os suplementos podem prometer"
 description: "Curas detox, probióticos, plantas para o fígado: o que diz a regulamentação europeia, o que a alimentação já faz bem e quando ir ao médico."
 category: sante
 date: 2026-10-23
+updated: 2026-12-30
+tool: liverCheck
 cover: /covers/photos/digestion-foie-detox-complements-guide.webp
 coverAlt: "Aloe vera fresca, bebida vegetal, limão, gengibre e ervas aromáticas numa bancada luminosa, com uma ilustração anatómica do fígado e do aparelho digestivo."
 coverTitle: "Digestão, fígado e detox: escolher bem os suplementos"

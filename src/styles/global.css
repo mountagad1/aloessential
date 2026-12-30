@@ -3239,3 +3239,24 @@ main:focus {
 .gel-check__timer [hidden] {
   display: none;
 }
+
+/* ---------- Liver and digestion supplement checker (detox article) ------- */
+
+.liver-check [hidden] {
+  display: none;
+}
+
+.liver-check__form .tool__choices {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.liver-check__amount {
+  margin: var(--space-2) 0 var(--space-2) var(--space-5, 1.75rem);
+  max-width: 18rem;
+}
+
+.prose .liver-check [data-liver-findings] {
+  padding-left: 0;
+  list-style: none;
+}

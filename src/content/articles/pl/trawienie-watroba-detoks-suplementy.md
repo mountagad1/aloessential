@@ -7,6 +7,8 @@ title: "Trawienie, wątroba, detoks: co mogą obiecywać suplementy"
 description: "Kuracje detoks, probiotyki, zioła na wątrobę: co mówią przepisy UE, co dieta robi już dobrze i kiedy iść do lekarza."
 category: sante
 date: 2026-10-23
+updated: 2026-12-30
+tool: liverCheck
 cover: /covers/photos/digestion-foie-detox-complements-guide.webp
 coverAlt: "Świeży aloes, napój roślinny, cytryna, imbir i zioła na jasnym blacie, z ilustracją anatomiczną wątroby i układu pokarmowego."
 coverTitle: "Trawienie, wątroba i detoks: jak mądrze wybierać suplementy"

@@ -3,6 +3,8 @@ title: "Digestion, foie, détox : ce que les compléments peuvent vraiment prome
 description: "Cures « détox », probiotiques, plantes pour le foie : ce que dit la réglementation européenne, ce que l'alimentation fait déjà très bien, et quand consulter."
 category: sante
 date: 2026-10-15
+updated: 2026-12-30
+tool: liverCheck
 cover: /covers/photos/digestion-foie-detox-complements-guide.webp
 coverAlt: "Aloe vera frais, boisson végétale, citron, gingembre et plantes aromatiques disposés sur un plan de travail lumineux, avec une illustration anatomique du foie et du système digestif."
 coverTitle: "Digestion, foie et détox : bien choisir ses compléments"
