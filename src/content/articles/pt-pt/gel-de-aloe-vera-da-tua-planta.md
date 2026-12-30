@@ -5,6 +5,8 @@ title: "O gel de aloe vera da tua planta: instruções prudentes"
 description: "Cortar uma folha, deixar escorrer o látex, extrair e conservar o gel: como usar na pele o gel da tua planta, e porque não o beber."
 category: beaute
 date: 2026-10-23
+updated: 2026-12-30
+tool: gelCheck
 cover: /covers/photos/gel-aloe-vera-maison-mode-emploi.webp
 coverAlt: "Gel transparente extraído de uma folha fresca de aloe vera num frasco de vidro, com pedaços de folha e uma colher de madeira."
 coverTitle: "Gel de aloe vera caseiro: preparação e precauções"

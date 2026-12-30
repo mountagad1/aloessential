@@ -3,6 +3,8 @@ title: "Utiliser le gel d'un aloe vera maison : le mode d'emploi prudent"
 description: "Couper une feuille, laisser s'écouler le latex, extraire le gel, le conserver : comment utiliser le gel de sa plante sur la peau, et pourquoi ne pas le boire."
 category: beaute
 date: 2026-10-16
+updated: 2026-12-30
+tool: gelCheck
 cover: /covers/photos/gel-aloe-vera-maison-mode-emploi.webp
 coverAlt: "Gel translucide extrait d’une feuille fraîche d’aloe vera dans un bocal en verre, accompagné de morceaux de feuille et d’une cuillère en bois."
 coverTitle: "Gel d’aloe vera maison : préparation et précautions"

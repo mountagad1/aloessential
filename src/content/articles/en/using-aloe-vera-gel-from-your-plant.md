@@ -5,6 +5,8 @@ title: "Using the gel from your own aloe vera plant: a careful guide"
 description: "Cut a leaf, let the latex drain, extract and store the gel: how to use your plant's gel on your skin, and why you should not drink it."
 category: beaute
 date: 2026-10-22
+updated: 2026-12-30
+tool: gelCheck
 cover: /covers/photos/gel-aloe-vera-maison-mode-emploi.webp
 coverAlt: "Clear gel taken from a fresh aloe vera leaf in a glass jar, with pieces of leaf and a wooden spoon."
 coverTitle: "Aloe vera gel from your plant: preparation and precautions"

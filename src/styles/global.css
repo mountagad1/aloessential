@@ -3036,7 +3036,8 @@ main:focus {
   max-width: 20rem;
 }
 
-.prose .aloe-label__findings {
+.prose .aloe-label__findings,
+.prose .gel-check [data-gel-findings] {
   padding-left: 0;
   list-style: none;
 }
@@ -3207,4 +3208,34 @@ main:focus {
   .breakfast-ideas td:nth-of-type(1)::before {
     display: none;
   }
+}
+
+/* ---------- Homemade aloe gel checker (gel article) ---------------------- */
+
+.gel-check__timer {
+  margin-block: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.gel-check__clock {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  margin-block: var(--space-2);
+}
+
+.gel-check__done:empty {
+  display: none;
+}
+
+.gel-check__form .tool__choices {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gel-check__timer [hidden] {
+  display: none;
 }

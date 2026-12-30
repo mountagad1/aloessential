@@ -1,0 +1,194 @@
+---
+/*
+ * Gel-or-latex table, latex drain timer and homemade aloe gel checker
+ * (backlog EAM-10), shown at the end of the "using the gel from your own aloe
+ * vera plant" article in every locale (front matter `tool: gelCheck`). The
+ * table and method are static HTML; the timer and checker run in the browser
+ * (src/data/gel-check.ts).
+ */
+import type { Locale } from "../i18n/locales";
+import { GEL_CHECK_HEADINGS, GEL_CHECK_UI } from "../i18n/gel-check-ui";
+import { DRAIN_MINUTES, QUESTIONS, type Question } from "../data/gel-check";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const g = GEL_CHECK_UI[locale];
+const ids = GEL_CHECK_HEADINGS;
+const optionLabels = g.checker.options as Record<Question, Record<string, string>>;
+const questions = (Object.keys(QUESTIONS) as Question[]).map((q) => ({
+  q,
+  options: QUESTIONS[q].map((value) => ({ value, label: optionLabels[q][value] })),
+}));
+const config = {
+  options: g.checker.options,
+  levels: g.checker.levels,
+  verdicts: g.checker.verdicts,
+  explanations: g.checker.explanations,
+  done: g.checker.timer.done,
+};
+const clock = `${String(DRAIN_MINUTES).padStart(2, "0")}:00`;
+---
+
+<section aria-labelledby={ids.table}>
+  <h2 id={ids.table}>{g.table.title}</h2>
+  <p>{g.table.intro}</p>
+  <div class="table-wrap">
+    <table class="composition gel-latex-table">
+      <caption class="small-print">{g.table.caption}</caption>
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">{g.table.gel}</th>
+          <th scope="col">{g.table.latex}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          g.table.rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              <td>{r.gel}</td>
+              <td>{r.latex}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tool gel-check" aria-labelledby={ids.checker}>
+  <h2 id={ids.checker}>{g.checker.title}</h2>
+  <noscript><p>{g.checker.noscript}</p></noscript>
+  <div data-gel-check data-config={JSON.stringify(config)} data-minutes={DRAIN_MINUTES} hidden>
+    <p>{g.checker.intro}</p>
+    <div class="gel-check__timer" data-gel-timer>
+      <h3>{g.checker.timer.title}</h3>
+      <p>{g.checker.timer.text.replace("{min}", String(DRAIN_MINUTES))}</p>
+      <p class="gel-check__clock" data-gel-clock aria-live="off">{clock}</p>
+      <p class="gel-check__done" data-gel-done aria-live="polite"></p>
+      <button class="btn" type="button" data-gel-start>{g.checker.timer.start}</button>
+      <button class="btn btn--outline" type="button" data-gel-reset hidden>{g.checker.timer.reset}</button>
+    </div>
+    <form class="tool__form gel-check__form" data-gel-form>
+      {
+        questions.map(({ q, options }) => (
+          <fieldset class="tool__choices">
+            <legend>{g.checker.questions[q]}</legend>
+            {options.map((o, i) => (
+              <label>
+                <input type="radio" name={q} value={o.value} required={i === 0} />
+                {o.label}
+              </label>
+            ))}
+          </fieldset>
+        ))
+      }
+      <button class="btn" type="submit">{g.checker.submit}</button>
+    </form>
+    <div class="tool__result" data-gel-result aria-live="polite" hidden>
+      <p class="tool__headline" data-gel-verdict></p>
+      <ul class="aloe-label__findings" data-gel-findings></ul>
+      <p class="small-print">{g.checker.pets}</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby={ids.method}>
+  <h2 id={ids.method}>{g.method.title}</h2>
+  {g.method.text.map((p) => <p>{p}</p>)}
+</section>
+
+<script>
+  import { checkGel, verdict, type Answers, type Level, type Question } from "../data/gel-check";
+
+  type Config = {
+    options: Record<Question, Record<string, string>>;
+    levels: Record<Level, string>;
+    verdicts: Record<Level, string>;
+    explanations: Record<Question, Record<string, string>>;
+    done: string;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-gel-check]");
+  if (root) {
+    const c = JSON.parse(root.dataset.config ?? "{}") as Config;
+
+    // Latex drain timer: counts down from the article's ten minutes.
+    const total = Number(root.dataset.minutes) * 60;
+    const clock = root.querySelector<HTMLElement>("[data-gel-clock]")!;
+    const done = root.querySelector<HTMLElement>("[data-gel-done]")!;
+    const start = root.querySelector<HTMLButtonElement>("[data-gel-start]")!;
+    const reset = root.querySelector<HTMLButtonElement>("[data-gel-reset]")!;
+    let timer: number | undefined;
+    const show = (s: number) => {
+      clock.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    };
+    const stop = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+    };
+    start.addEventListener("click", () => {
+      stop();
+      const end = Date.now() + total * 1000;
+      done.textContent = "";
+      start.hidden = true;
+      reset.hidden = false;
+      const tick = () => {
+        const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+        show(left);
+        if (left === 0) {
+          stop();
+          done.textContent = c.done;
+        }
+      };
+      tick();
+      timer = window.setInterval(tick, 1000);
+    });
+    reset.addEventListener("click", () => {
+      stop();
+      show(total);
+      done.textContent = "";
+      start.hidden = false;
+      reset.hidden = true;
+    });
+
+    const form = root.querySelector<HTMLFormElement>("[data-gel-form]")!;
+    const result = root.querySelector<HTMLElement>("[data-gel-result]")!;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const answers: Partial<Answers> = {};
+      for (const q of Object.keys(c.options) as Question[]) {
+        const v = data.get(q);
+        if (v) (answers as Record<string, string>)[q] = String(v);
+      }
+      const findings = checkGel(answers);
+      const overall = verdict(findings);
+      const headline = result.querySelector<HTMLElement>("[data-gel-verdict]")!;
+      headline.textContent = c.verdicts[overall];
+      headline.dataset.level = overall;
+
+      // Most serious first, in question order within a level.
+      const order: Level[] = ["stop", "fix", "good"];
+      const sorted = [...findings].sort((x, y) => order.indexOf(x.level) - order.indexOf(y.level));
+      result.querySelector("[data-gel-findings]")!.replaceChildren(
+        ...sorted.map((f) => {
+          const li = document.createElement("li");
+          li.className = `aloe-label__finding aloe-label__finding--${f.level === "fix" ? "check" : f.level}`;
+          li.dataset.level = f.level;
+          const badge = document.createElement("strong");
+          badge.textContent = `${c.levels[f.level]} · `;
+          li.append(badge, `${c.options[f.question][f.answer]}. ${c.explanations[f.question][f.answer]}`);
+          return li;
+        }),
+      );
+      result.hidden = false;
+    });
+
+    root.hidden = false;
+  }
+</script>

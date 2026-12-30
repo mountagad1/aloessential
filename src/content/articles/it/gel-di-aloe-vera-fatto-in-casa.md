@@ -5,6 +5,8 @@ title: "Il gel di aloe vera della tua pianta: istruzioni prudenti"
 description: "Tagliare una foglia, far colare il lattice, estrarre e conservare il gel: come usare sulla pelle il gel della tua pianta, e perché non berlo."
 category: beaute
 date: 2026-10-22
+updated: 2026-12-30
+tool: gelCheck
 cover: /covers/photos/gel-aloe-vera-maison-mode-emploi.webp
 coverAlt: "Gel trasparente estratto da una foglia fresca di aloe vera in un barattolo di vetro, con pezzi di foglia e un cucchiaio di legno."
 coverTitle: "Gel di aloe vera fatto in casa: preparazione e precauzioni"

@@ -18,6 +18,8 @@ import AloeLabelChecker from "./AloeLabelChecker.astro";
 import JointSupplementsChecker from "./JointSupplementsChecker.astro";
 import FibreBreakfast from "./FibreBreakfast.astro";
 import RepottingCalculator from "./RepottingCalculator.astro";
+import GelChecker from "./GelChecker.astro";
+import { GEL_CHECK_HEADINGS, GEL_CHECK_UI } from "../i18n/gel-check-ui";
 import { REPOTTING_HEADINGS, REPOTTING_UI } from "../i18n/repotting-ui";
 import { FIBRE_BREAKFAST_HEADINGS, FIBRE_BREAKFAST_UI } from "../i18n/fibre-breakfast-ui";
 import { JOINT_SUPPLEMENTS_HEADINGS, JOINT_SUPPLEMENTS_UI } from "../i18n/joint-supplements-ui";
@@ -90,7 +92,13 @@ const toolHeadings =
                   { depth: 2, slug: REPOTTING_HEADINGS.calculator, text: REPOTTING_UI[locale].calc.title },
                   { depth: 2, slug: REPOTTING_HEADINGS.method, text: REPOTTING_UI[locale].method.title },
                 ]
-              : [];
+              : tool === "gelCheck"
+                ? [
+                    { depth: 2, slug: GEL_CHECK_HEADINGS.table, text: GEL_CHECK_UI[locale].table.title },
+                    { depth: 2, slug: GEL_CHECK_HEADINGS.checker, text: GEL_CHECK_UI[locale].checker.title },
+                    { depth: 2, slug: GEL_CHECK_HEADINGS.method, text: GEL_CHECK_UI[locale].method.title },
+                  ]
+                : [];
 const headings = [...bodyHeadings, ...toolHeadings];
 // The breakfast hub links to the high-fibre breakfast article where it is published in this locale.
 const fibreSpoke =
@@ -203,6 +211,7 @@ const related = [...others.filter((a) => a.data.category === category), ...other
         {tool === "jointSupplements" && <JointSupplementsChecker locale={locale} />}
         {tool === "fibreBreakfast" && <FibreBreakfast locale={locale} />}
         {tool === "repotting" && <RepottingCalculator locale={locale} />}
+        {tool === "gelCheck" && <GelChecker locale={locale} />}
         {
           article.data.sources.length > 0 && (
             <section class="sources" aria-labelledby="sources-title">

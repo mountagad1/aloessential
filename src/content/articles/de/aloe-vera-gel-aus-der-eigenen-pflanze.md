@@ -5,6 +5,8 @@ title: "Aloe-vera-Gel aus der eigenen Pflanze: so geht es sicher"
 description: "Blatt schneiden, Blattsaft abtropfen lassen, Gel gewinnen und aufbewahren: so nutzen Sie es auf der Haut, und warum Sie es nicht trinken sollten."
 category: beaute
 date: 2026-10-22
+updated: 2026-12-30
+tool: gelCheck
 cover: /covers/photos/gel-aloe-vera-maison-mode-emploi.webp
 coverAlt: "Durchsichtiges Gel aus einem frischen Aloe-vera-Blatt in einem Glas, mit Blattstücken und einem Holzlöffel."
 coverTitle: "Aloe-vera-Gel aus der eigenen Pflanze: Zubereitung und Vorsicht"
