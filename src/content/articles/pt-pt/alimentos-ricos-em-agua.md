@@ -3,7 +3,8 @@ title: "Hidratação: os alimentos ricos em água"
 description: "Pepino, melancia, curgete, citrinos: parte da hidratação vem do prato. As nossas ideias para aproveitar isso durante todo o ano."
 category: nutrition
 date: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-30
+tool: plateWater
 cover: /covers/photos/aliments-riches-en-eau-hydratation.webp
 coverAlt: "Fatias de melancia, pepino e curgete com citrinos numa mesa de pedra clara, com o mar desfocado ao fundo."
 coverTitle: "Hidratação: os alimentos ricos em água"

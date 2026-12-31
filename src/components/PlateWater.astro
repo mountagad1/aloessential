@@ -1,0 +1,197 @@
+---
+/*
+ * Water-rich fruit and vegetable lists and the "water on your plate" counter
+ * (backlog EAM-12), shown at the end of the "water-rich foods" article in
+ * every locale (front matter `tool: plateWater`). The lists and method are
+ * static HTML (Anses Ciqual 2025 via src/data/water-foods.ts); the counter
+ * runs in the browser (src/data/plate-water.ts).
+ */
+import { LOCALES, type Locale } from "../i18n/locales";
+import { PLATE_WATER_HEADINGS, PLATE_WATER_UI } from "../i18n/plate-water-ui";
+import { WATER_UI } from "../i18n/water-ui";
+import { WATER_FOODS } from "../data/water-foods";
+import { PROFILES } from "../data/water";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const p = PLATE_WATER_UI[locale];
+const w = WATER_UI[locale];
+const ids = PLATE_WATER_HEADINGS;
+const lang = LOCALES[locale].dateLocale;
+const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+const byName = (a: { names: Record<Locale, string> }, b: { names: Record<Locale, string> }) => a.names[locale].localeCompare(b.names[locale], lang);
+const fruits = WATER_FOODS.filter((f) => f.category === "fruits");
+const vegetables = WATER_FOODS.filter((f) => f.category === "vegetables");
+const others = WATER_FOODS.filter((f) => f.category !== "fruits" && f.category !== "vegetables");
+const groups = [
+  { label: p.counter.groups.vegetables, foods: [...vegetables].sort(byName) },
+  { label: p.counter.groups.fruits, foods: [...fruits].sort(byName) },
+  { label: p.counter.groups.other, foods: [...others].sort(byName) },
+];
+const lists = [
+  { id: ids.fruits, title: p.fruits.title, intro: p.fruits.intro.replace("{n}", String(fruits.length)), foods: fruits },
+  { id: ids.vegetables, title: p.vegetables.title, intro: p.vegetables.intro.replace("{n}", String(vegetables.length)), foods: vegetables },
+];
+const waterPerPortion = Object.fromEntries(WATER_FOODS.map((f) => [f.code, f.waterPerPortion]));
+const config = {
+  lang,
+  waterPerPortion,
+  profiles: w.profiles,
+  total: p.counter.total,
+  range: p.counter.range,
+  bands: p.counter.bands,
+};
+const rows = [0, 1, 2];
+---
+
+{
+  lists.map((list) => (
+    <section aria-labelledby={list.id}>
+      <h2 id={list.id}>{list.title}</h2>
+      <p>{list.intro}</p>
+      <div class="table-wrap">
+        <table class="composition plate-water-table" data-list={list.id}>
+          <caption class="small-print">{w.foods.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{w.foods.food}</th>
+              <th scope="col">{w.foods.per100g}</th>
+              <th scope="col">{w.foods.portion}</th>
+              <th scope="col">{w.foods.perPortion}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.foods.map((f) => (
+              <tr>
+                <th scope="row">{f.names[locale]}</th>
+                <td>{num.format(f.water)} g</td>
+                <td>{f.portion} g</td>
+                <td>{f.waterPerPortion} ml</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))
+}
+
+<section class="tool plate-water" aria-labelledby={ids.counter}>
+  <h2 id={ids.counter}>{p.counter.title}</h2>
+  <noscript><p>{p.counter.noscript}</p></noscript>
+  <div data-plate-water data-config={JSON.stringify(config)} hidden>
+    <p>{p.counter.intro}</p>
+    <form class="tool__form" data-plate-form>
+      <div class="plate-water__rows" data-plate-rows>
+        {
+          rows.map((i) => (
+            <div class="plate-water__row" data-plate-row>
+              <div class="tool__field">
+                <label for={`plate-food-${i}`}>{p.counter.food}</label>
+                <select id={`plate-food-${i}`} name="food">
+                  <option value="">—</option>
+                  {groups.map((g) => (
+                    <optgroup label={g.label}>
+                      {g.foods.map((f) => (
+                        <option value={f.code}>{`${f.names[locale]} (${f.portion} g)`}</option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
+              <div class="tool__field plate-water__portions">
+                <label for={`plate-portions-${i}`}>{p.counter.portions}</label>
+                <input id={`plate-portions-${i}`} name="portions" type="number" min="0" max="20" step="0.5" value="1" inputmode="decimal" />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <button class="btn btn--outline" type="button" data-plate-add>{p.counter.add}</button>
+      <div class="tool__field">
+        <label for="plate-profile">{p.counter.profile}</label>
+        <select id="plate-profile" name="profile">
+          {PROFILES.map((pr) => <option value={pr}>{w.profiles[pr]}</option>)}
+        </select>
+      </div>
+      <button class="btn" type="submit">{p.counter.submit}</button>
+    </form>
+    <div class="tool__result" data-plate-result aria-live="polite" hidden>
+      <p class="tool__headline" data-plate-total></p>
+      <p data-plate-range></p>
+      <p data-plate-band></p>
+      <p class="small-print">{p.counter.drinks}</p>
+      <p><a href={w.path}>{p.counter.calculatorLink}</a></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby={ids.method}>
+  <h2 id={ids.method}>{p.method.title}</h2>
+  {p.method.text.map((t) => <p>{t}</p>)}
+  <p class="small-print">{w.foods.licence}</p>
+</section>
+
+<script>
+  import { band, foodWaterRange, plateWater } from "../data/plate-water";
+  import type { Profile } from "../data/water";
+
+  type Config = {
+    lang: string;
+    waterPerPortion: Record<string, number>;
+    profiles: Record<Profile, string>;
+    total: string;
+    range: string;
+    bands: Record<string, string>;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-plate-water]");
+  if (root) {
+    const c = JSON.parse(root.dataset.config ?? "{}") as Config;
+    const form = root.querySelector<HTMLFormElement>("[data-plate-form]")!;
+    const rowsBox = root.querySelector<HTMLElement>("[data-plate-rows]")!;
+    const result = root.querySelector<HTMLElement>("[data-plate-result]")!;
+    const n = new Intl.NumberFormat(c.lang);
+    const fill = (template: string, values: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
+    let next = rowsBox.querySelectorAll("[data-plate-row]").length;
+
+    root.querySelector("[data-plate-add]")!.addEventListener("click", () => {
+      const template = rowsBox.querySelector<HTMLElement>("[data-plate-row]")!;
+      const row = template.cloneNode(true) as HTMLElement;
+      for (const el of row.querySelectorAll<HTMLElement>("[id]")) {
+        const id = el.id.replace(/-\d+$/, `-${next}`);
+        row.querySelector(`label[for="${el.id}"]`)?.setAttribute("for", id);
+        el.id = id;
+      }
+      row.querySelector<HTMLSelectElement>("select")!.value = "";
+      row.querySelector<HTMLInputElement>("input")!.value = "1";
+      next += 1;
+      rowsBox.append(row);
+      row.querySelector<HTMLSelectElement>("select")!.focus();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const items = [...rowsBox.querySelectorAll<HTMLElement>("[data-plate-row]")].flatMap((row) => {
+        const code = row.querySelector<HTMLSelectElement>("select")!.value;
+        const portions = Number(row.querySelector<HTMLInputElement>("input")!.value.replace(",", "."));
+        return code && c.waterPerPortion[code] !== undefined ? [{ waterPerPortion: c.waterPerPortion[code], portions }] : [];
+      });
+      const profile = (new FormData(form).get("profile") ?? "woman") as Profile;
+      const ml = plateWater(items);
+      const r = foodWaterRange(profile);
+      result.querySelector("[data-plate-total]")!.textContent = fill(c.total, { ml: n.format(ml) });
+      result.querySelector("[data-plate-range]")!.textContent = fill(c.range, { profile: c.profiles[profile], min: n.format(r.min), max: n.format(r.max) });
+      const b = band(ml, profile);
+      const bandEl = result.querySelector<HTMLElement>("[data-plate-band]")!;
+      bandEl.textContent = c.bands[b];
+      bandEl.dataset.band = b;
+      result.hidden = false;
+    });
+
+    root.hidden = false;
+  }
+</script>

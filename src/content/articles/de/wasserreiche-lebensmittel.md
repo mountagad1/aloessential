@@ -3,7 +3,8 @@ title: "Flüssigkeit aus dem Teller: wasserreiche Lebensmittel"
 description: "Gurke, Wassermelone, Zucchini, Zitrusfrüchte: Ein Teil unserer Flüssigkeit kommt vom Teller. Unsere Ideen, das ganze Jahr davon zu profitieren."
 category: nutrition
 date: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-30
+tool: plateWater
 cover: /covers/photos/aliments-riches-en-eau-hydratation.webp
 coverAlt: "Scheiben von Wassermelone, Gurke und Zucchini mit Zitrusfrüchten auf einem hellen Steintisch, im Hintergrund unscharf das Meer."
 coverTitle: "Wasserreiche Lebensmittel"

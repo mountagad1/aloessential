@@ -3,7 +3,8 @@ title: "Nawodnienie: produkty bogate w wodę"
 description: "Ogórek, arbuz, cukinia, cytrusy: część nawodnienia pochodzi z talerza. Nasze pomysły, jak z tego korzystać przez cały rok."
 category: nutrition
 date: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-30
+tool: plateWater
 cover: /covers/photos/aliments-riches-en-eau-hydratation.webp
 coverAlt: "Plastry arbuza, ogórka i cukinii z cytrusami na stole z jasnego kamienia, w tle rozmyte morze."
 coverTitle: "Nawodnienie: produkty bogate w wodę"

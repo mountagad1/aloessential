@@ -3,7 +3,8 @@ title: "Hydration: water-rich foods to eat all year"
 description: "Cucumber, watermelon, courgette, citrus fruit: part of your hydration comes from your plate. Our ideas to make the most of it all year round."
 category: nutrition
 date: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-30
+tool: plateWater
 cover: /covers/photos/aliments-riches-en-eau-hydratation.webp
 coverAlt: "Slices of watermelon, cucumber and courgette with citrus fruit on a pale stone table, with the sea blurred in the background."
 coverTitle: "Hydration: water-rich foods"

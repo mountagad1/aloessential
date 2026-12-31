@@ -3,7 +3,8 @@ title: "Hydratation : les aliments riches en eau"
 description: "Concombre, pastèque, courgette, agrumes : une part de notre hydratation vient de l'assiette. Nos idées pour en profiter toute l'année."
 category: nutrition
 date: 2026-09-10
-updated: 2026-10-27
+updated: 2026-12-30
+tool: plateWater
 cover: /covers/photos/aliments-riches-en-eau-hydratation.webp
 coverAlt: "Tranches de pastèque, concombre et courgette accompagnés d’agrumes sur une table en pierre claire, avec la mer floue en arrière-plan."
 coverTitle: "Hydratation : les aliments riches en eau"

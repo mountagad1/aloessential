@@ -3,7 +3,8 @@ title: "Idratazione: gli alimenti ricchi di acqua"
 description: "Cetriolo, anguria, zucchine, agrumi: una parte dell'idratazione arriva dal piatto. Le nostre idee per approfittarne tutto l'anno."
 category: nutrition
 date: 2026-10-23
-updated: 2026-10-27
+updated: 2026-12-30
+tool: plateWater
 cover: /covers/photos/aliments-riches-en-eau-hydratation.webp
 coverAlt: "Fette di anguria, cetriolo e zucchina con agrumi su un tavolo di pietra chiara, con il mare sfocato sullo sfondo."
 coverTitle: "Idratazione: gli alimenti ricchi di acqua"

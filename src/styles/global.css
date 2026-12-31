@@ -3260,3 +3260,21 @@ main:focus {
   padding-left: 0;
   list-style: none;
 }
+
+/* ---------- Water on your plate (water-rich foods article) --------------- */
+
+.plate-water__rows {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.plate-water__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6rem;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.plate-water__row select {
+  width: 100%;
+}
